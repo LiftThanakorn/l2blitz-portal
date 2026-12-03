@@ -1,0 +1,70 @@
+/* L2BLITZ Legacy — shared portal shell and detail-page design system. */
+:root {
+  --background:#faf8f6; --foreground:#30272c; --surface:#fff; --surface-muted:#f4eeeb;
+  --text-secondary:#685e63; --border:#e4dbd8; --accent:#9d2844; --accent-hover:#7c1d35;
+  --accent-text:#952c46; --surface-tint:#f1e4e3; --surface-hover:#eadcda;
+  --success:#32846b; --error:#b95348;
+}
+.fantasy-portal {background:var(--background);color:var(--foreground);font-family:var(--font-sans);line-height:1.65;--font-display:var(--font-sans)}
+.fantasy-portal * {scroll-margin-top:88px}
+.fantasy-portal h1,.fantasy-portal h2,.fantasy-portal h3 {line-height:1.24}
+.fantasy-portal :is(.display-title,.section-heading){font-family:var(--font-sans);font-weight:750;letter-spacing:-.035em}
+.fantasy-portal .display-title{font-size:clamp(2rem,4vw,3.65rem);line-height:1.14;overflow-wrap:anywhere}
+.fantasy-portal .section-heading{font-size:clamp(1.4rem,2.4vw,2.15rem)}
+.portal-skip{position:absolute;left:1rem;top:-100px;z-index:100;background:var(--accent);color:white;padding:.6rem 1rem}
+.portal-skip:focus{top:.5rem}
+.portal-header{position:sticky;top:0;z-index:40;background:#faf8f6ef;border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.portal-nav-inner{margin:auto;display:flex;align-items:center;gap:24px;padding:8px 24px;min-height:72px}
+.portal-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none;color:var(--foreground);font:750 24px/1 var(--font-sans)}
+.portal-brand small{display:block;font:500 9px/1.7 var(--font-sans);margin-top:3px}
+.portal-navigation{display:flex;flex:1;justify-content:center;align-items:center;gap:clamp(8px,1.25vw,21px)}
+.portal-navigation a,.portal-footer a{text-decoration:none;white-space:nowrap}
+.portal-navigation a[aria-current="page"]{border-bottom:2px solid var(--accent)}
+.portal-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.portal-language,.portal-menu-toggle{padding:8px 11px;font-size:13px;cursor:pointer}
+.portal-download{padding:9px 19px;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.portal-menu-toggle,.portal-navigation .portal-mobile-download{display:none}
+.portal-section{max-width:100%;background:var(--background);border-top:1px solid var(--border);padding:0;color:var(--foreground)}
+.arena-page{min-height:75vh}
+.fantasy-portal .editorial-frame{max-width:1440px;min-width:0;padding-inline:clamp(16px,3vw,48px)}
+.fantasy-portal .portal-section .editorial-frame{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
+.fantasy-portal .editorial-axis-grid>*{min-width:0}
+.fantasy-portal .editorial-frame>.editorial-axis-grid:first-child{padding-bottom:clamp(20px,3vw,36px);margin-bottom:clamp(18px,2vw,28px);border-bottom:1px solid var(--border)}
+.fantasy-portal .surface-white,.fantasy-portal .surface-stone,.fantasy-portal .surface-ink{border:1px solid var(--border);border-radius:12px;min-width:0;color:var(--foreground)}
+.fantasy-portal .surface-white{background:var(--surface)}
+.fantasy-portal .surface-stone{background:var(--surface-muted)}
+.fantasy-portal .surface-ink{background:var(--surface-tint)}
+.fantasy-portal .portal-section img:not([src*="/api/local/qr/"]){border-radius:10px}
+.fantasy-portal .portal-section :is(input,select,textarea){color:var(--foreground);background:var(--surface);border-color:var(--border);border-radius:8px;max-width:100%}
+.fantasy-portal .portal-section :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fantasy-portal .portal-section button[aria-selected],.fantasy-portal .portal-section button[aria-pressed]{border-radius:8px}
+.fantasy-portal .portal-section button[aria-selected="true"],.fantasy-portal .portal-section button[aria-pressed="true"]{background:var(--accent);color:white}
+.fantasy-portal .portal-section .data-table th{background:var(--surface-muted);color:var(--text-secondary);border-color:var(--border)}
+.fantasy-portal .portal-section .data-table td{border-color:var(--border);color:var(--foreground)}
+.fantasy-portal .portal-section .data-table tbody tr:hover{background:var(--surface-muted)}
+.fantasy-portal .portal-section .overflow-x-auto{max-width:100%;min-width:0;scrollbar-color:var(--border) transparent}
+.fantasy-portal .portal-section :is(.btn-primary,.btn-surface,.btn-ink){min-height:44px;max-width:100%;white-space:normal;text-align:center}
+.fantasy-portal .portal-section button:disabled{cursor:not-allowed;opacity:.6}
+.portal-footer{border-top:1px solid var(--border);background:var(--surface-tint);padding:32px clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.portal-footer strong{font:750 23px var(--font-sans)}
+.portal-footer p{font-size:11px;color:var(--text-secondary);letter-spacing:1px;margin:7px 0 0}
+.portal-footer-links{display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:1160px){
+  .portal-nav-inner{flex-wrap:wrap;gap:10px;justify-content:space-between}
+  .portal-menu-toggle{display:block;order:2;margin-left:auto}
+  .portal-actions{order:3}
+  .portal-navigation{display:none;order:4;flex:0 0 100%;padding:12px 0;border-top:1px solid var(--border)}
+  .portal-navigation.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .portal-navigation a{padding:12px 8px;white-space:normal}
+  .portal-navigation .portal-mobile-download{display:block}
+}
+@media(max-width:760px){
+  .fantasy-portal .portal-section .data-table :is(th,td){padding:.75rem;font-size:14px}
+  .fantasy-portal .portal-section .editorial-frame{padding-top:28px;padding-bottom:40px}
+  .portal-footer-links{gap:15px}
+}
+@media(max-width:560px){
+  .portal-brand{font-size:19px;gap:7px}.portal-brand small{font-size:8px}
+  .portal-actions .portal-download{display:none}
+}
+@media(prefers-reduced-motion:reduce){.fantasy-portal *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

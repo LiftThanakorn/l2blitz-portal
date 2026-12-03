@@ -173,10 +173,10 @@ export function OlympiadPage() {
       {/* Masthead */}
       <div className="editorial-axis-grid items-end pb-12">
         <div className="col-span-12 lg:col-span-5">
-          <p className="small-note text-[#E97540] font-semibold m-0">
+          <p className="small-note text-[color:var(--accent-text)] font-semibold m-0">
             {t('การแข่งขันแกรนด์โอลิมเพียด', 'Grand Olympiad Competitive Registry')}
           </p>
-          <p className="body-copy text-[#77736C] mt-3">
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3">
             {t(
               'ติดตามอันดับ 1–3 ของแต่ละอาชีพ รวมถึงรายชื่อฮีโร่ประจำรอบการแข่งขัน',
               'See the top three competitors of each class and the Heroes of the current cycle.'
@@ -212,10 +212,10 @@ export function OlympiadPage() {
 
         <div className="lg:col-span-6 surface-ink p-8 sm:p-10 flex flex-col justify-between">
           <div>
-            <h2 className="section-heading text-[#F7F5F0]">
+            <h2 className="section-heading text-[color:var(--foreground)]">
               {t('อันดับโอลิมเพียด', 'Olympiad Rankings')}
             </h2>
-            <p className="body-copy text-[#E8E3DB] mt-4">
+            <p className="body-copy text-[color:var(--text-secondary)] mt-4">
               {t(
                 'แข่งขันแบบ 1v1 ต่างอาชีพ วันศุกร์–อาทิตย์ เวลา 20:00–23:00 น. และจัดอันดับแยกตามอาชีพ',
                 '1v1 matches against different classes, Friday to Sunday 20:00–23:00. Rankings are grouped by class.'
@@ -229,8 +229,8 @@ export function OlympiadPage() {
               onClick={() => setSearchParams({ view: 'rankings' })}
               className={`px-5 py-2.5 text-[15px] font-medium cursor-pointer border-0 ${
                 viewMode === 'rankings'
-                  ? 'bg-[#E97540] text-white'
-                  : 'bg-[#252320] text-[#F7F5F0] hover:bg-[#3A3733]'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--surface-muted)] text-[color:var(--foreground)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {t('อันดับทุกอาชีพ (Top 3)', 'All Class Standings (Top 3)')}
@@ -240,8 +240,8 @@ export function OlympiadPage() {
               onClick={() => setSearchParams({ view: 'heroes' })}
               className={`px-5 py-2.5 text-[15px] font-medium cursor-pointer border-0 ${
                 viewMode === 'heroes'
-                  ? 'bg-[#E97540] text-white'
-                  : 'bg-[#252320] text-[#F7F5F0] hover:bg-[#3A3733]'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--surface-muted)] text-[color:var(--foreground)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {t('รายชื่อวีรบุรุษปัจจุบัน (Heroes)', 'Current Olympiad Heroes')}
@@ -252,22 +252,22 @@ export function OlympiadPage() {
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-14" aria-label={t('กติกาโอลิมเพียด', 'Olympiad Rules')}>
         <article className="surface-stone p-6">
-          <h2 className="text-[19px] font-semibold text-[#1A1917] m-0">{t('วันและเวลาแข่งขัน', 'Match Schedule')}</h2>
-          <p className="body-copy text-[#524E48] mt-3 mb-0">
+          <h2 className="text-[19px] font-semibold text-[color:var(--foreground)] m-0">{t('วันและเวลาแข่งขัน', 'Match Schedule')}</h2>
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3 mb-0">
             {t('ศุกร์ เสาร์ อาทิตย์ · 20:00–23:00 น. · 1v1 ต่างอาชีพเท่านั้น ต้องมีผู้สมัครอย่างน้อย 4 คน',
                'Friday, Saturday and Sunday · 20:00–23:00 · different-class 1v1 only · at least 4 registrants')}
           </p>
         </article>
         <article className="surface-stone p-6">
-          <h2 className="text-[19px] font-semibold text-[#1A1917] m-0">{t('ฮีโร่ประจำสัปดาห์', 'Weekly Heroes')}</h2>
-          <p className="body-copy text-[#524E48] mt-3 mb-0">
+          <h2 className="text-[19px] font-semibold text-[color:var(--foreground)] m-0">{t('ฮีโร่ประจำสัปดาห์', 'Weekly Heroes')}</h2>
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3 mb-0">
             {t('ปิดรอบคืนวันศุกร์ เข้าสู่วันเสาร์ · ต้องลงอย่างน้อย 9 นัด ชนะ 1 นัด และพบคู่แข่งต่างกัน 3 คนภายในรอบ',
                'Weekly cutoff on Friday night (Saturday 00:00) · 9 matches, 1 win and 3 distinct opponents required for Hero')}
           </p>
         </article>
         <article className="surface-stone p-6">
-          <h2 className="text-[19px] font-semibold text-[#1A1917] m-0">{t('อุปกรณ์ในการแข่งขัน', 'Equipment Rules')}</h2>
-          <p className="body-copy text-[#524E48] mt-3 mb-0">
+          <h2 className="text-[19px] font-semibold text-[color:var(--foreground)] m-0">{t('อุปกรณ์ในการแข่งขัน', 'Equipment Rules')}</h2>
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3 mb-0">
             {t('ค่าบวกอาวุธ ชุดเกราะ และเครื่องประดับมีผลสูงสุด +6 ภายในสนาม · ธาตุ สกิลบวก และถลุงยังคงเดิม',
                'Effective enchant capped at +6 for weapons, armor and jewelry inside matches; attributes, skill enchants and augmentations remain active')}
           </p>
@@ -276,15 +276,15 @@ export function OlympiadPage() {
 
       {/* Main Olympiad Interactive Ledger (`data-ui`) */}
       <div data-ui className="surface-white p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 mb-7 border-b border-[#E8E3DB]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 mb-7 border-b border-[color:var(--border)]">
           <div className="flex items-center gap-2" role="status" aria-live="polite">
             <span
               aria-hidden="true"
               className={`inline-block w-2.5 h-2.5 shrink-0 rounded-full ${
-                dataStatus === 'current' || dataStatus === 'empty' ? 'bg-[#E97540]' : 'bg-[#9D9992]'
+                dataStatus === 'current' || dataStatus === 'empty' ? 'bg-[var(--accent)]' : 'bg-[var(--text-secondary)]'
               }`}
             />
-            <span className="text-[14px] font-medium text-[#524E48]">
+            <span className="text-[14px] font-medium text-[color:var(--text-secondary)]">
               {!PUBLIC_CHARACTER_DATA_ENABLED
                 ? t('รอเปิดเผยผลหลังเปิดเซิร์ฟเวอร์จริง', 'Results become public at official launch')
                 : dataStatus === 'checking'
@@ -298,7 +298,7 @@ export function OlympiadPage() {
                     : t('ข้อมูลอันดับพร้อมใช้งาน', 'Ranking data available')}
             </span>
           </div>
-          <div className="text-[13px] text-[#77736C] sm:text-right" title={t('เวลาที่ API ตอบกลับ ไม่ใช่เวลาที่อันดับเปลี่ยนแปลง', 'API response time, not the moment rankings changed')}>
+          <div className="text-[13px] text-[color:var(--text-secondary)] sm:text-right" title={t('เวลาที่ API ตอบกลับ ไม่ใช่เวลาที่อันดับเปลี่ยนแปลง', 'API response time, not the moment rankings changed')}>
             {lastCheckedAt && formatCheckedAt(lastCheckedAt, 'th-TH') ? (
               <>
                 {t('ตรวจสอบล่าสุด', 'Last checked')}:&nbsp;
@@ -312,15 +312,15 @@ export function OlympiadPage() {
         </div>
         {viewMode === 'rankings' ? (
           <div>
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 pb-7 border-b border-[#E8E3DB]">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 pb-7 border-b border-[color:var(--border)]">
               <div>
-                <p className="small-note text-[#E97540] font-semibold mb-2">
+                <p className="small-note text-[color:var(--accent-text)] font-semibold mb-2">
                   {t('อันดับโอลิมเพียดแยกตามอาชีพ', 'OLYMPIAD CLASS LEADERBOARD')}
                 </p>
                 <h2 className="section-heading">
                   {t('ทุกอาชีพ · อันดับ 1–3', 'All Classes · Top 1–3')}
                 </h2>
-                <p className="body-copy text-[#77736C] mt-2">
+                <p className="body-copy text-[color:var(--text-secondary)] mt-2">
                   {t(
                     `แสดง ${classStandings.length} กลุ่มอาชีพ · มีอันดับใน ${rankedClassCount} อาชีพ · ไม่แสดงคะแนน`,
                     `All ${classStandings.length} class brackets · ${rankedClassCount} with standings · Points hidden`
@@ -332,7 +332,7 @@ export function OlympiadPage() {
                   type="button"
                   aria-pressed={cycle === 'current'}
                   onClick={() => setCycle('current')}
-                  className={`px-4 py-2.5 text-[14px] font-medium cursor-pointer border-0 ${cycle === 'current' ? 'bg-[#1A1917] text-[#F7F5F0]' : 'bg-[#F0EDE7] text-[#1A1917]'}`}
+                  className={`px-4 py-2.5 text-[14px] font-medium cursor-pointer border-0 ${cycle === 'current' ? 'bg-[var(--accent)] text-white' : 'bg-[var(--surface-muted)] text-[color:var(--foreground)]'}`}
                 >
                   {t('รอบปัจจุบัน', 'Current Cycle')}
                 </button>
@@ -340,7 +340,7 @@ export function OlympiadPage() {
                   type="button"
                   aria-pressed={cycle === 'previous'}
                   onClick={() => setCycle('previous')}
-                  className={`px-4 py-2.5 text-[14px] font-medium cursor-pointer border-0 ${cycle === 'previous' ? 'bg-[#1A1917] text-[#F7F5F0]' : 'bg-[#F0EDE7] text-[#1A1917]'}`}
+                  className={`px-4 py-2.5 text-[14px] font-medium cursor-pointer border-0 ${cycle === 'previous' ? 'bg-[var(--accent)] text-white' : 'bg-[var(--surface-muted)] text-[color:var(--foreground)]'}`}
                 >
                   {t('รอบที่ผ่านมา', 'Previous Cycle')}
                 </button>
@@ -348,7 +348,7 @@ export function OlympiadPage() {
             </div>
 
             {!dataAvailable && !loading && (
-              <p className="mt-5 p-4 bg-[#F7F5F0] body-copy text-[#77736C]">
+              <p className="mt-5 p-4 bg-[var(--background)] body-copy text-[color:var(--text-secondary)]">
                 {!PUBLIC_CHARACTER_DATA_ENABLED
                   ? t('คงรูปแบบอันดับทุกอาชีพไว้ โดยซ่อนชื่อตัวละครและข้อมูลผลการแข่งขันจนกว่าจะเปิดเซิร์ฟเวอร์จริง', 'Class leaderboards remain visible, but player names and match results are hidden until official launch.')
                   : t('ยังไม่มีผลการจัดอันดับให้แสดงในขณะนี้', 'No Olympiad standings available right now.')}
@@ -356,7 +356,7 @@ export function OlympiadPage() {
             )}
 
             {loading ? (
-              <div className="py-20 text-center text-[#77736C]" role="status">
+              <div className="py-20 text-center text-[color:var(--text-secondary)]" role="status">
                 {t('กำลังโหลดอันดับทุกอาชีพ...', 'Loading all class standings...')}
               </div>
             ) : (
@@ -366,22 +366,22 @@ export function OlympiadPage() {
                   if (classes.length === 0) return null;
                   return (
                     <section key={race.key} aria-label={t(race.th, race.en)}>
-                      <div className="flex items-baseline gap-3 border-b border-[#E8E3DB] pb-4 mb-5">
-                        <h3 className="text-[23px] font-semibold text-[#1A1917] m-0">
+                      <div className="flex items-baseline gap-3 border-b border-[color:var(--border)] pb-4 mb-5">
+                        <h3 className="text-[23px] font-semibold text-[color:var(--foreground)] m-0">
                           {t(race.th, race.en)}
                         </h3>
-                        <span className="small-note text-[#77736C] tabular-nums">
+                        <span className="small-note text-[color:var(--text-secondary)] tabular-nums">
                           {classes.length} {t('อาชีพ', 'classes')}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                         {classes.map((cls) => (
-                          <article key={cls.classId} className="border border-[#E8E3DB] bg-white min-w-0">
-                            <div className="px-5 py-4 bg-[#F7F5F0] border-b border-[#E8E3DB]">
-                              <h4 className="text-[17px] font-semibold text-[#1A1917] leading-snug m-0">
+                          <article key={cls.classId} className="border border-[color:var(--border)] bg-white min-w-0">
+                            <div className="px-5 py-4 bg-[var(--background)] border-b border-[color:var(--border)]">
+                              <h4 className="text-[17px] font-semibold text-[color:var(--foreground)] leading-snug m-0">
                                 {t(cls.classNameTh, cls.classNameEn)}
                               </h4>
-                              <span className="small-note text-[#77736C] mt-1 block">
+                              <span className="small-note text-[color:var(--text-secondary)] mt-1 block">
                                 {t('อันดับสูงสุด 3 คน', 'TOP 3')}
                               </span>
                             </div>
@@ -389,15 +389,15 @@ export function OlympiadPage() {
                               {[1, 2, 3].map((rank) => {
                                 const player = sourceMode === 'dev_fixture' ? undefined : cls.rows.find((entry) => entry.rank === rank);
                                 return (
-                                  <li key={rank} className="flex items-center gap-3 px-4 py-3.5 border-b last:border-b-0 border-[#F0EDE7] min-w-0">
-                                    <span className={`flex items-center justify-center w-9 h-9 shrink-0 text-[14px] font-semibold tabular-nums ${rank === 1 ? 'bg-[#E97540] text-white' : 'bg-[#F0EDE7] text-[#57534E]'}`}>
+                                  <li key={rank} className="flex items-center gap-3 px-4 py-3.5 border-b last:border-b-0 border-[color:var(--border)] min-w-0">
+                                    <span className={`flex items-center justify-center w-9 h-9 shrink-0 text-[14px] font-semibold tabular-nums ${rank === 1 ? 'bg-[var(--accent)] text-white' : 'bg-[var(--surface-muted)] text-[color:var(--text-secondary)]'}`}>
                                       {rank}
                                     </span>
                                     <div className="min-w-0 flex-1">
-                                      <p className={`text-[15px] font-semibold m-0 truncate ${player ? 'text-[#1A1917]' : 'text-[#9D9992]'}`} title={player?.charName ?? undefined}>
+                                      <p className={`text-[15px] font-semibold m-0 truncate ${player ? 'text-[color:var(--foreground)]' : 'text-[color:var(--text-secondary)]'}`} title={player?.charName ?? undefined}>
                                         {PUBLIC_CHARACTER_DATA_ENABLED ? player?.charName ?? '—' : '—'}
                                       </p>
-                                      <p className="small-note text-[#77736C] m-0 mt-0.5 truncate" title={player?.clanName ?? undefined}>
+                                      <p className="small-note text-[color:var(--text-secondary)] m-0 mt-0.5 truncate" title={player?.clanName ?? undefined}>
                                         {!PUBLIC_CHARACTER_DATA_ENABLED ? t('รอเปิดจริง', 'Coming at launch') : player ? player.clanName || t('ไม่มีแคลน', 'No clan') : (!dataAvailable) ? t('ยังไม่มีข้อมูล', 'No standings') : t('ยังไม่มีผู้ผ่านเกณฑ์', 'No qualified player')}
                                       </p>
                                     </div>
@@ -413,7 +413,7 @@ export function OlympiadPage() {
                 })}
               </div>
             )}
-            <p className="small-note text-[#77736C] mt-9">
+            <p className="small-note text-[color:var(--text-secondary)] mt-9">
               {t('ลงแข่งขันอย่างน้อย 9 นัดและชนะ 1 นัดเพื่อมีอันดับ · การรับตำแหน่งฮีโร่ต้องพบคู่ต่อสู้ต่างกันอย่างน้อย 3 คนในรอบสัปดาห์', 'Standings: at least 9 matches and 1 win · Hero eligibility also requires 3 distinct opponents during the weekly cycle')}
             </p>
           </div>
@@ -421,10 +421,10 @@ export function OlympiadPage() {
           /* Heroes View */
           <div>
             <div className="pb-6">
-              <h2 className="text-[24px] font-semibold text-[#1A1917]">
+              <h2 className="text-[24px] font-semibold text-[color:var(--foreground)]">
                 {t('ทำเนียบวีรบุรุษแกรนด์โอลิมเพียด (Current Cycle Heroes)', 'Grand Olympiad Heroes by Eligible Class')}
               </h2>
-              <p className="small-note text-[#77736C] mt-1 m-0">
+              <p className="small-note text-[color:var(--text-secondary)] mt-1 m-0">
                 {heroesVerified
                   ? t('รายชื่อฮีโร่ล่าสุด', 'Latest Heroes')
                   : t(
@@ -435,7 +435,7 @@ export function OlympiadPage() {
             </div>
 
             {loading ? (
-              <div className="py-16 text-center text-[#77736C]">
+              <div className="py-16 text-center text-[color:var(--text-secondary)]">
                 {t('กำลังโหลดทำเนียบฮีโร่...', 'Loading Olympiad Heroes...')}
               </div>
             ) : heroes.length === 0 && !PUBLIC_CHARACTER_DATA_ENABLED ? (
@@ -451,7 +451,7 @@ export function OlympiadPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td colSpan={5} className="py-14 text-center text-[#77736C]">
+                    <tr><td colSpan={5} className="py-14 text-center text-[color:var(--text-secondary)]">
                       {t('รายชื่อฮีโร่จะเปิดเผยหลังเซิร์ฟเวอร์เปิดอย่างเป็นทางการ', 'Hero names will appear after the official server launch.')}
                     </td></tr>
                   </tbody>
@@ -459,7 +459,7 @@ export function OlympiadPage() {
               </div>
             ) : heroes.length === 0 ? (
               <div className="surface-stone p-10 text-center">
-                <p className="lead-statement mx-auto text-[#1A1917]">
+                <p className="lead-statement mx-auto text-[color:var(--foreground)]">
                   {!PUBLIC_CHARACTER_DATA_ENABLED
                     ? t('รายชื่อฮีโร่จะเปิดเผยหลังเซิร์ฟเวอร์เปิดอย่างเป็นทางการ', 'Hero names will appear after the official server launch.')
                     : t('ยังไม่มีรายชื่อฮีโร่ให้แสดงในขณะนี้', 'No Heroes to display right now.')}
@@ -481,7 +481,7 @@ export function OlympiadPage() {
                     {heroes.map((h) => (
                       <tr key={`${h.classId}-${h.charName}`}>
                         <td className="font-semibold">{t(h.classNameTh, h.classNameEn)}</td>
-                        <td className="font-semibold text-[#E97540]">{h.charName}</td>
+                        <td className="font-semibold text-[color:var(--accent-text)]">{h.charName}</td>
                         <td>{h.clanName || '—'}</td>
                         <td>{h.allyName || '—'}</td>
                         <td className="text-right tabular-nums">{h.heroCount}</td>

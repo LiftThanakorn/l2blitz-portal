@@ -109,10 +109,10 @@ export function RankingsPage() {
       {/* Masthead */}
       <div className="editorial-axis-grid items-end pb-12">
         <div className="col-span-12 lg:col-span-5">
-          <p className="small-note text-[#E97540] font-semibold m-0">
+          <p className="small-note text-[color:var(--accent-text)] font-semibold m-0">
             {t('บันทึกสถิติการรบและทำเนียบแคลน', 'Combat Standings & Clan Ledger')}
           </p>
-          <p className="body-copy text-[#77736C] mt-3">
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3">
             {t(
               'ติดตามอันดับ PvP, PK และแคลนที่มีผลงานโดดเด่นใน L2Blitz',
               'Explore PvP, PK and clan rankings in L2Blitz.'
@@ -131,10 +131,10 @@ export function RankingsPage() {
       {/* Quick Navigation Banner to Olympiad Rankings & Heroes */}
       <div className="surface-ink p-6 sm:p-8 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#F7F5F0]">
+          <h2 className="text-[20px] font-semibold text-[color:var(--foreground)]">
             {t('ต้องการดูอันดับแกรนด์โอลิมเพียดแยกตามคลาส และรายชื่อฮีโร่หรือไม่?', 'Looking for class-specific Grand Olympiad rankings and Heroes?')}
           </h2>
-          <p className="small-note text-[#E8E3DB] mt-1 m-0">
+          <p className="small-note text-[color:var(--text-secondary)] mt-1 m-0">
             {t(
               'ดูอันดับ 1–3 ของทุกอาชีพและรายชื่อฮีโร่ในหน้าโอลิมเพียด',
               'See the top three players in every class and current Heroes.'
@@ -162,8 +162,8 @@ export function RankingsPage() {
               onClick={() => switchTab('pvp')}
               className={`px-5 py-2.5 text-[15px] font-medium cursor-pointer border-0 ${
                 activeTab === 'pvp'
-                  ? 'bg-[#1A1917] text-[#F7F5F0]'
-                  : 'bg-[#F0EDE7] text-[#1A1917] hover:bg-[#E8E3DB]'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--surface-muted)] text-[color:var(--foreground)] hover:bg-[var(--surface-muted)]'
               }`}
             >
               {t('อันดับสังหาร PvP', 'PvP Rankings')}
@@ -175,8 +175,8 @@ export function RankingsPage() {
               onClick={() => switchTab('pk')}
               className={`px-5 py-2.5 text-[15px] font-medium cursor-pointer border-0 ${
                 activeTab === 'pk'
-                  ? 'bg-[#1A1917] text-[#F7F5F0]'
-                  : 'bg-[#F0EDE7] text-[#1A1917] hover:bg-[#E8E3DB]'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--surface-muted)] text-[color:var(--foreground)] hover:bg-[var(--surface-muted)]'
               }`}
             >
               {t('อันดับสังหาร PK', 'PK Rankings')}
@@ -188,8 +188,8 @@ export function RankingsPage() {
               onClick={() => switchTab('clans')}
               className={`px-5 py-2.5 text-[15px] font-medium cursor-pointer border-0 ${
                 activeTab === 'clans'
-                  ? 'bg-[#1A1917] text-[#F7F5F0]'
-                  : 'bg-[#F0EDE7] text-[#1A1917] hover:bg-[#E8E3DB]'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--surface-muted)] text-[color:var(--foreground)] hover:bg-[var(--surface-muted)]'
               }`}
             >
               {t('อันดับแคลน', 'Clan Standings')}
@@ -209,16 +209,16 @@ export function RankingsPage() {
                 setSearch(e.target.value);
               }}
               placeholder={t('ค้นหาชื่อตัวละคร / แคลน...', 'Search character or clan...')}
-              className="px-4 py-2.5 bg-[#F0EDE7] text-[#1A1917] text-[15px] border-0 min-w-[240px]"
+              className="px-4 py-2.5 bg-[var(--surface-muted)] text-[color:var(--foreground)] text-[15px] border-0 min-w-[240px]"
             />
           </div>
         </div>
 
         {/* Status & Source Metadata Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 py-3 px-4 bg-[#F7F5F0] mb-4 small-note text-[#77736C]">
+        <div className="flex flex-wrap items-center justify-between gap-2 py-3 px-4 bg-[var(--background)] mb-4 small-note text-[color:var(--text-secondary)]">
           <span>
             {t('ข้อมูลอันดับ:', 'Standings:')}{' '}
-            <strong className="text-[#1A1917]">
+            <strong className="text-[color:var(--foreground)]">
               {!PUBLIC_CHARACTER_DATA_ENABLED
                 ? t('รอเปิดเซิร์ฟเวอร์จริง', 'Pending official launch')
                 : sourceMode === 'live_mysql'
@@ -248,20 +248,20 @@ export function RankingsPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td colSpan={activeTab === 'clans' ? 7 : 6} className="py-14 text-center text-[#77736C]">
+                <tr><td colSpan={activeTab === 'clans' ? 7 : 6} className="py-14 text-center text-[color:var(--text-secondary)]">
                   {t('ข้อมูลผู้เล่นและแคลนจะแสดงหลังเปิดเซิร์ฟเวอร์อย่างเป็นทางการ', 'Player and clan standings will appear after the official server launch.')}
                 </td></tr>
               </tbody>
             </table>
           </div>
         ) : loading ? (
-          <div className="py-16 text-center text-[#77736C]">
+          <div className="py-16 text-center text-[color:var(--text-secondary)]">
             {t('กำลังโหลดอันดับ...', 'Loading rankings...')}
           </div>
         ) : activeTab === 'clans' ? (
           clanRows.length === 0 ? (
             <div className="py-16 px-6 text-center surface-stone">
-              <p className="lead-statement mx-auto text-[#1A1917]">
+              <p className="lead-statement mx-auto text-[color:var(--foreground)]">
                 {t(
                   'ยังไม่มีอันดับแคลนที่แสดงได้ในขณะนี้',
                   'No clan standings available right now.'
@@ -289,7 +289,7 @@ export function RankingsPage() {
                       <td className="font-semibold">{row.clanName}</td>
                       <td>{row.leaderName}</td>
                       <td className="text-right tabular-nums">{row.clanLevel}</td>
-                      <td className="text-right font-semibold text-[#E97540] tabular-nums">
+                      <td className="text-right font-semibold text-[color:var(--accent-text)] tabular-nums">
                         {row.reputationScore.toLocaleString()}
                       </td>
                       <td className="text-right tabular-nums">{row.memberCount}</td>
@@ -302,7 +302,7 @@ export function RankingsPage() {
           )
         ) : pvpRows.length === 0 ? (
           <div className="py-16 px-6 text-center surface-stone">
-            <p className="lead-statement mx-auto text-[#1A1917]">
+            <p className="lead-statement mx-auto text-[color:var(--foreground)]">
               {t(
                 'ยังไม่มีอันดับผู้เล่นให้แสดงในขณะนี้',
                 'No player rankings available right now.'
@@ -331,14 +331,14 @@ export function RankingsPage() {
                     <td>{row.clanName || '—'}</td>
                     <td
                       className={`text-right tabular-nums ${
-                        activeTab === 'pvp' ? 'font-semibold text-[#E97540]' : ''
+                        activeTab === 'pvp' ? 'font-semibold text-[color:var(--accent-text)]' : ''
                       }`}
                     >
                       {row.pvpKills.toLocaleString()}
                     </td>
                     <td
                       className={`text-right tabular-nums ${
-                        activeTab === 'pk' ? 'font-semibold text-[#E97540]' : ''
+                        activeTab === 'pk' ? 'font-semibold text-[color:var(--accent-text)]' : ''
                       }`}
                     >
                       {row.pkKills.toLocaleString()}
@@ -352,7 +352,7 @@ export function RankingsPage() {
 
         {/* Pagination Controls */}
         <div className="flex items-center justify-between pt-6 mt-4">
-          <span className="small-note text-[#77736C] tabular-nums">
+          <span className="small-note text-[color:var(--text-secondary)] tabular-nums">
             {t('หน้า', 'Page')} {page} / {totalPages}
           </span>
           <div className="flex gap-2">

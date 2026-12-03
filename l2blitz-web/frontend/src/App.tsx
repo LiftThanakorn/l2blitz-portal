@@ -12,7 +12,7 @@ import { EventsPage } from './pages/EventsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { TopUpPage } from './pages/TopUpPage';
 import { PUBLIC_TOPUP_ENABLED } from './publicLaunch';
-import './fantasy.css';
+import './portal-shell.css';
 import './legacy.css';
 
 function TopUpPrelaunchNotice() {
@@ -23,32 +23,30 @@ function TopUpPrelaunchNotice() {
   </div>;
 }
 
+const detailPages = [
+  ['info', ServerInfoPage],
+  ['farmzones', FarmZonesPage],
+  ['raidboss', RaidBossPage],
+  ['events', EventsPage],
+  ['rankings', RankingsPage],
+  ['olympiad', OlympiadPage],
+] as const;
+
 function Portal() {
   const { t } = useLanguage();
-  const sections = [
-    ['info', '01 / SERVER', ServerInfoPage],
-    ['farmzones', '02 / EXPLORE', FarmZonesPage],
-    ['raidboss', '03 / EPIC BOSSES', RaidBossPage],
-    ['events', '04 / BATTLE ARENA', EventsPage],
-    ['downloads', '05 / PLAY NOW', DownloadsPage],
-  ] as const;
   return <>
     <div id="home"><HomePage /></div>
-    {sections.map(([id, number, Component]) => <section id={id} key={id} className="portal-section" aria-label={number}>
-      <div className="portal-section-marker"><span>{number}</span><i aria-hidden="true" /></div>
-      <Component />
-    </section>)}
-    {PUBLIC_TOPUP_ENABLED && <section id="topup" className="portal-section portal-payment" aria-label={t('เติมเงิน', 'Top up')}>
-      <div className="portal-section-marker"><span>06 / BLITZ COIN</span><i aria-hidden="true" /></div>
-      <TopUpPage />
-    </section>}
+    <section id="downloads" className="portal-section" aria-label={t('ดาวน์โหลด', 'Downloads')}>
+      <DownloadsPage />
+    </section>
   </>;
 }
 
 function PortalEntry() {
   const location = useLocation();
-  if (location.hash === '#rankings' || location.hash === '#olympiad')
-    return <Navigate replace to={{pathname: '/'+location.hash.slice(1), search:location.search}} />;
+  const id = location.hash.slice(1);
+  if (detailPages.some(([pageId]) => pageId === id) || id === 'topup')
+    return <Navigate replace to={{pathname: '/'+id, search:location.search}} />;
   return <Portal />;
 }
 
@@ -60,10 +58,9 @@ function LegacyRoute({ id }: { id: string }) {
 export function AppRoutes() {
   return <Layout><Routes>
     <Route path="/" element={<PortalEntry />} />
-    <Route path="/rankings" element={<section className="portal-section arena-page" id="rankings"><RankingsPage /></section>} />
-    <Route path="/olympiad" element={<section className="portal-section arena-page" id="olympiad"><OlympiadPage /></section>} />
-    {['info','raidboss','farmzones','events','downloads'].map(id => <Route key={id} path={'/'+id} element={<LegacyRoute id={id} />} />)}
-    <Route path="/topup" element={PUBLIC_TOPUP_ENABLED ? <LegacyRoute id="topup" /> : <TopUpPrelaunchNotice />} />
+    {detailPages.map(([id, Component]) => <Route key={id} path={'/'+id} element={<section className="portal-section arena-page" id={id}><Component /></section>} />)}
+    <Route path="/downloads" element={<LegacyRoute id="downloads" />} />
+    <Route path="/topup" element={PUBLIC_TOPUP_ENABLED ? <section id="topup" className="portal-section portal-payment arena-page"><TopUpPage /></section> : <TopUpPrelaunchNotice />} />
   </Routes></Layout>;
 }
 

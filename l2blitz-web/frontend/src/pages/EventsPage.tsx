@@ -45,10 +45,10 @@ export function EventsPage() {
       {/* Masthead */}
       <div className="editorial-axis-grid items-end pb-12">
         <div className="col-span-12 lg:col-span-5">
-          <p className="small-note text-[#E97540] font-semibold m-0">
+          <p className="small-note text-[color:var(--accent-text)] font-semibold m-0">
             {t('กิจกรรมต่อสู้แบบทีม', 'Team vs Team (TvT)')}
           </p>
-          <p className="body-copy text-[#77736C] mt-3">
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3">
             {t(
               'รวมกติกา วิธีเข้าร่วม เวลาแข่งขัน และรางวัลสำหรับกิจกรรม Team vs Team',
               'Find Team vs Team rules, registration, match times and rewards.'
@@ -89,7 +89,7 @@ export function EventsPage() {
             <h2 className="section-heading">
               {t('การจัดสมดุลทีมและขั้นตอนลงทะเบียน', 'Faction Balancing & Registration')}
             </h2>
-            <p className="body-copy text-[#1A1917] mt-4">
+            <p className="body-copy text-[color:var(--foreground)] mt-4">
               {tvtData
                 ? t(tvtData.registrationRuleTh, tvtData.registrationRuleEn)
                 : t(
@@ -102,10 +102,10 @@ export function EventsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
             <div className="surface-stone p-5">
               <p className="small-note text-[#32846B] font-semibold m-0">TEAM BLUE VANGUARD</p>
-              <p className="text-[19px] font-semibold text-[#1A1917] m-0 mt-1">
+              <p className="text-[19px] font-semibold text-[color:var(--foreground)] m-0 mt-1">
                 {t('ทีมสีน้ำเงิน', 'Blue Team')}
               </p>
-              <p className="small-note text-[#77736C] m-0 mt-2">
+              <p className="small-note text-[color:var(--text-secondary)] m-0 mt-2">
                 {t(
                   'ต่อสู้ร่วมกับทีมสีน้ำเงินเพื่อเก็บคะแนน',
                   'Fight alongside the Blue Team to earn points.'
@@ -114,11 +114,11 @@ export function EventsPage() {
             </div>
 
             <div className="surface-stone p-5">
-              <p className="small-note text-[#E97540] font-semibold m-0">TEAM RED VANGUARD</p>
-              <p className="text-[19px] font-semibold text-[#1A1917] m-0 mt-1">
+              <p className="small-note text-[color:var(--accent-text)] font-semibold m-0">TEAM RED VANGUARD</p>
+              <p className="text-[19px] font-semibold text-[color:var(--foreground)] m-0 mt-1">
                 {t('ทีมสีแดง', 'Red Team')}
               </p>
-              <p className="small-note text-[#77736C] m-0 mt-2">
+              <p className="small-note text-[color:var(--text-secondary)] m-0 mt-2">
                 {t(
                   'ต่อสู้ร่วมกับทีมสีแดงเพื่อเก็บคะแนน',
                   'Fight alongside the Red Team to earn points.'
@@ -131,10 +131,10 @@ export function EventsPage() {
         {/* Daily Schedule & Arena Info */}
         <div className="lg:col-span-5 surface-ink p-8 sm:p-10 flex flex-col justify-between">
           <div>
-            <h2 className="section-heading text-[#F7F5F0]">
+            <h2 className="section-heading text-[color:var(--foreground)]">
               {t('รอบเวลาแข่งขันประจำวัน', 'Daily Match Schedule')}
             </h2>
-            <p className="small-note text-[#E8E3DB] mt-2">
+            <p className="small-note text-[color:var(--text-secondary)] mt-2">
               {t('เวลาประเทศไทย (GMT+7) · เลเวลขั้นต่ำ Lv. 20', 'Thailand Time (GMT+7) · Minimum Level 20')}
             </p>
 
@@ -143,7 +143,7 @@ export function EventsPage() {
                 (time) => (
                   <div
                     key={time}
-                    className="bg-[#252320] p-4 text-center font-semibold text-[20px] text-[#E97540] tabular-nums"
+                    className="bg-[var(--surface-muted)] p-4 text-center font-semibold text-[20px] text-[color:var(--accent-text)] tabular-nums"
                   >
                     {time}
                   </div>
@@ -153,9 +153,9 @@ export function EventsPage() {
           </div>
 
           <div className="pt-8 mt-6">
-            <p className="small-note text-[#E8E3DB] m-0">
+            <p className="small-note text-[color:var(--text-secondary)] m-0">
               {t('สนามประลอง:', 'Active Arenas:')}{' '}
-              <strong className="text-[#F7F5F0]">
+              <strong className="text-[color:var(--foreground)]">
                 {tvtData
                   ? t(tvtData.arenaTh, tvtData.arenaEn)
                   : 'Coliseum'}
@@ -168,10 +168,10 @@ export function EventsPage() {
       {/* Event Rules & Rewards */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16">
         <div className="lg:col-span-6 surface-stone p-8">
-          <h2 className="text-[24px] font-semibold text-[#1A1917]">
+          <h2 className="text-[24px] font-semibold text-[color:var(--foreground)]">
             {t('กฎระเบียบในสนามประลอง', 'Arena Rules & Restrictions')}
           </h2>
-          <ul className="mt-4 pl-5 flex flex-col gap-3 text-[#1A1917]">
+          <ul className="mt-4 pl-5 flex flex-col gap-3 text-[color:var(--foreground)]">
             {restrictions.map((r) => (
               <li key={r} className="text-[16px] leading-relaxed">
                 {r}
@@ -182,10 +182,10 @@ export function EventsPage() {
 
         <div className="lg:col-span-6 surface-stone p-8 flex flex-col justify-between">
           <div>
-            <h2 className="text-[24px] font-semibold text-[#1A1917]">
+            <h2 className="text-[24px] font-semibold text-[color:var(--foreground)]">
               {t('เงื่อนไขการรับรางวัล (Rewards)', 'Match Rewards & Eligibility')}
             </h2>
-            <p className="body-copy text-[#1A1917] mt-4">
+            <p className="body-copy text-[color:var(--foreground)] mt-4">
               {tvtData
                 ? t(tvtData.rewardsNoteTh, tvtData.rewardsNoteEn)
                 : t(
@@ -194,7 +194,7 @@ export function EventsPage() {
                   )}
             </p>
           </div>
-          <p className="small-note text-[#E97540] font-medium mt-6 m-0">
+          <p className="small-note text-[color:var(--accent-text)] font-medium mt-6 m-0">
             {t(
               'ต้องร่วมแข่งขันตามเงื่อนไขของกิจกรรมจึงมีสิทธิ์รับรางวัล',
               'Players must meet participation requirements to receive rewards.'
@@ -212,14 +212,14 @@ export function EventsPage() {
             { size: '4v4+', th: 'ชนะ 100M · แพ้ 50M', en: 'Win 100M · Lose 50M', time: 20, mvpTh: 'MVP ฝ่ายชนะ 30M · ฝ่ายแพ้ 10M', mvpEn: 'MVP bonus 30M / 10M' },
           ].map((tier) => (
             <article key={tier.size} className="surface-white p-6 sm:p-7">
-              <h3 className="text-[26px] font-semibold text-[#1A1917] m-0">{tier.size}</h3>
-              <p className="text-[18px] font-semibold text-[#E97540] mt-3 mb-0">{t(tier.th, tier.en)} Adena</p>
-              <p className="body-copy text-[#524E48] mt-3 mb-0">{t(tier.mvpTh, tier.mvpEn)}</p>
-              <p className="small-note text-[#77736C] mt-4 mb-0">{tier.time} {t('นาทีต่อรอบ', 'minutes per match')}</p>
+              <h3 className="text-[26px] font-semibold text-[color:var(--foreground)] m-0">{tier.size}</h3>
+              <p className="text-[18px] font-semibold text-[color:var(--accent-text)] mt-3 mb-0">{t(tier.th, tier.en)} Adena</p>
+              <p className="body-copy text-[color:var(--text-secondary)] mt-3 mb-0">{t(tier.mvpTh, tier.mvpEn)}</p>
+              <p className="small-note text-[color:var(--text-secondary)] mt-4 mb-0">{tier.time} {t('นาทีต่อรอบ', 'minutes per match')}</p>
             </article>
           ))}
         </div>
-        <p className="body-copy text-[#77736C] mt-5 mb-0">
+        <p className="body-copy text-[color:var(--text-secondary)] mt-5 mb-0">
           {t('ในสนาม TvT ค่าบวกอาวุธมีผลสูงสุด +8 และชุดเกราะ โล่ ซิจิล เครื่องประดับ +6 โดยไม่เปลี่ยนค่าบวกจริงของไอเทม ส่วนธาตุ สกิลบวก และถลุงยังคงเดิม',
              'TvT uses effective enchant caps of +8 for weapons and +6 for armor, shields, sigils and jewelry. Actual item enchant, elemental attributes, skill enchant and augmentation remain unchanged.')}
         </p>
@@ -227,12 +227,12 @@ export function EventsPage() {
 
       {/* Match Results Ledger (Honest Empty State when no live match history exists) */}
       <section className="surface-white p-8">
-        <h2 className="text-[24px] font-semibold text-[#1A1917]">
+        <h2 className="text-[24px] font-semibold text-[color:var(--foreground)]">
           {t('ผลการแข่งขันล่าสุด', 'Recent TvT Results')}
         </h2>
         {!tvtData?.resultsVerified || tvtData.recentResults.length === 0 ? (
           <div className="surface-stone p-8 mt-6 text-center">
-            <p className="lead-statement mx-auto text-[#1A1917]">
+            <p className="lead-statement mx-auto text-[color:var(--foreground)]">
               {t(
                 'ยังไม่มีผลการแข่งขันให้แสดงในขณะนี้',
                 'No recent match results available right now.'

@@ -77,10 +77,10 @@ export function FarmZonesPage() {
       {/* Masthead */}
       <div className="editorial-axis-grid items-end pb-12">
         <div className="col-span-12 lg:col-span-5">
-          <p className="small-note text-[#E97540] font-semibold m-0">
+          <p className="small-note text-[color:var(--accent-text)] font-semibold m-0">
             {t('พื้นที่ฟาร์ม L2Blitz', 'L2Blitz Farm Zones')}
           </p>
-          <p className="body-copy text-[#77736C] mt-3">
+          <p className="body-copy text-[color:var(--text-secondary)] mt-3">
             {t(
               'แนะนำพื้นที่ฟาร์มทั้งสองโซน มอนสเตอร์ที่พบ และวิธีเดินทางไปยังพื้นที่',
               'Explore both farm zones, their monsters and how to get there.'
@@ -123,8 +123,8 @@ export function FarmZonesPage() {
               onClick={() => setSelectedZoneId(z.id)}
               className={`px-5 py-3 text-[15px] font-medium cursor-pointer border-0 transition-colors ${
                 selectedZoneId === z.id
-                  ? 'bg-[#1A1917] text-[#F7F5F0]'
-                  : 'bg-[#F0EDE7] text-[#1A1917] hover:bg-[#E8E3DB]'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--surface-muted)] text-[color:var(--foreground)] hover:bg-[var(--surface-muted)]'
               }`}
             >
               {t(z.nameTh, z.nameEn)}
@@ -136,35 +136,35 @@ export function FarmZonesPage() {
           {/* Left Column: Zone Overview, Teleport & Instructions */}
           <div className="lg:col-span-5 surface-stone p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <span className="inline-block px-3 py-1 bg-[#E97540] text-white small-note font-semibold">
+              <span className="inline-block px-3 py-1 bg-[var(--accent)] text-white small-note font-semibold">
                 {activeZone.levelRange}
               </span>
-              <h2 className="text-[26px] font-semibold text-[#1A1917] mt-4">
+              <h2 className="text-[26px] font-semibold text-[color:var(--foreground)] mt-4">
                 {t(activeZone.nameTh, activeZone.nameEn)}
               </h2>
-              <p className="small-note text-[#77736C] mt-1">
+              <p className="small-note text-[color:var(--text-secondary)] mt-1">
                 {t(activeZone.modeTh, activeZone.modeEn)}
               </p>
 
               <div className="surface-white p-4 mt-6">
-                <p className="small-note text-[#77736C] m-0">
+                <p className="small-note text-[color:var(--text-secondary)] m-0">
                   {t('เส้นทางเทเลพอร์ต (Community Board):', 'Teleport Route (Alt+B):')}
                 </p>
-                <p className="text-[16px] font-semibold text-[#E97540] m-0 mt-1">
+                <p className="text-[16px] font-semibold text-[color:var(--accent-text)] m-0 mt-1">
                   {t(activeZone.teleportTh, activeZone.teleportEn)}
                 </p>
               </div>
 
-              <h3 className="text-[18px] font-semibold text-[#1A1917] mt-6">
+              <h3 className="text-[18px] font-semibold text-[color:var(--foreground)] mt-6">
                 {t('วิธีเดินทางและการฟาร์ม', 'Tactical Farming Instructions')}
               </h3>
-              <p className="body-copy text-[#1A1917] mt-2">
+              <p className="body-copy text-[color:var(--foreground)] mt-2">
                 {t(activeZone.instructionsTh, activeZone.instructionsEn)}
               </p>
             </div>
 
             <div className="pt-6 mt-6">
-              <p className="small-note text-[#77736C] m-0">
+              <p className="small-note text-[color:var(--text-secondary)] m-0">
                 {t(
                   'ไอเทมดรอปอื่นให้ดูรายละเอียดจากตัวเกมจริง',
                   'For other monster drops, check current in-game information.'
@@ -176,7 +176,7 @@ export function FarmZonesPage() {
           {/* Right Column: Monster Table & Drop Rewards */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-8">
             <div>
-              <h3 className="text-[20px] font-semibold text-[#1A1917] mb-4">
+              <h3 className="text-[20px] font-semibold text-[color:var(--foreground)] mb-4">
                 {t('มอนสเตอร์ในพื้นที่', 'Monsters in This Zone')}
               </h3>
               <div className="overflow-x-auto">
@@ -193,7 +193,7 @@ export function FarmZonesPage() {
                       <tr key={m.nameEn}>
                         <td>
                           <p className="font-semibold m-0">{t(m.nameTh, m.nameEn)}</p>
-                          <span className="small-note text-[#77736C]">{m.nameEn}</span>
+                          <span className="small-note text-[color:var(--text-secondary)]">{m.nameEn}</span>
                         </td>
                         <td className="text-right font-semibold tabular-nums">{m.level}</td>
                         <td>{m.traits}</td>
@@ -205,10 +205,10 @@ export function FarmZonesPage() {
             </div>
 
             <div className="surface-ink p-6 sm:p-8">
-              <h3 className="text-[20px] font-semibold text-[#F7F5F0]">
+              <h3 className="text-[20px] font-semibold text-[color:var(--foreground)]">
                 {t('อาเดน่าและข้อมูลการดรอป', 'Adena & Drop Information')}
               </h3>
-              <ul className="mt-4 pl-5 flex flex-col gap-2.5 text-[#E8E3DB]">
+              <ul className="mt-4 pl-5 flex flex-col gap-2.5 text-[color:var(--text-secondary)]">
                 {(t('th', 'en') === 'th' ? activeZone.dropsTh : activeZone.dropsEn).map((d) => (
                   <li key={d} className="text-[16px]">
                     {d}

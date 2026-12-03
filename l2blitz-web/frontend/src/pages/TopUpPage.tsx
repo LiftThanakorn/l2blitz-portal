@@ -54,9 +54,9 @@ function imageData(file: File): Promise<string> {
 
 const prices = [100, 300, 500, 1000, 1500] as const;
 const format = (n: string | number) => Number(n).toLocaleString('th-TH');
-const panel = 'surface-white border border-[#E8E3DB] px-6 py-7 sm:p-9';
-const field = 'w-full min-w-0 border border-[#D9D3C9] bg-[#F7F5F0] text-[#1A1917] px-4 py-3 outline-none focus:border-[#E97540]';
-const muted = 'small-note text-[#77736C]';
+const panel = 'surface-white border border-[color:var(--border)] px-6 py-7 sm:p-9';
+const field = 'w-full min-w-0 border border-[color:var(--border)] bg-[var(--background)] text-[color:var(--foreground)] px-4 py-3 outline-none focus:border-[color:var(--accent)]';
+const muted = 'small-note text-[color:var(--text-secondary)]';
 
 function getOrderStatus(status: string, t: (th: string, en: string) => string): { label: string; badgeClass: string } {
   switch (status) {
@@ -65,18 +65,18 @@ function getOrderStatus(status: string, t: (th: string, en: string) => string): 
     case 'APPROVED':
       return { label: t('อนุมัติแล้ว (กำลังส่งเข้าตัวละคร)', 'Approved (Delivering)'), badgeClass: 'text-[#225A4B] bg-[#E9F3EF]' };
     case 'PENDING_REVIEW':
-      return { label: t('รอตรวจสอบสลิป', 'Awaiting Verification'), badgeClass: 'text-[#C4531E] bg-[#FFF1E8]' };
+      return { label: t('รอตรวจสอบสลิป', 'Awaiting Verification'), badgeClass: 'text-[color:var(--accent-text)] bg-[#FFF1E8]' };
     case 'PENDING_PAYMENT':
     case 'CREATED':
       return { label: t('รอการชำระเงิน', 'Awaiting Payment'), badgeClass: 'text-[#8F6B1D] bg-[#FFF9E6]' };
     case 'CANCELLED':
-      return { label: t('ยกเลิกรายการ', 'Cancelled'), badgeClass: 'text-[#77736C] bg-[#F0EDE7]' };
+      return { label: t('ยกเลิกรายการ', 'Cancelled'), badgeClass: 'text-[color:var(--text-secondary)] bg-[var(--surface-muted)]' };
     case 'REJECTED':
       return { label: t('ปฏิเสธการชำระเงิน', 'Rejected'), badgeClass: 'text-[#B95348] bg-[#FDF0EE]' };
     case 'EXPIRED':
-      return { label: t('หมดเวลาทำรายการ', 'Expired'), badgeClass: 'text-[#77736C] bg-[#F0EDE7]' };
+      return { label: t('หมดเวลาทำรายการ', 'Expired'), badgeClass: 'text-[color:var(--text-secondary)] bg-[var(--surface-muted)]' };
     default:
-      return { label: status, badgeClass: 'text-[#77736C] bg-[#F0EDE7]' };
+      return { label: status, badgeClass: 'text-[color:var(--text-secondary)] bg-[var(--surface-muted)]' };
   }
 }
 
@@ -462,20 +462,20 @@ export function TopUpPage() {
   return <div className="editorial-frame pt-10 pb-20">
     <header className="editorial-axis-grid items-end pb-12 lg:pb-16">
       <div className="col-span-12 lg:col-span-5">
-        <p className="small-note text-[#C4531E] font-semibold m-0">L2BLITZ / PLAYER CENTER</p>
-        <p className="body-copy text-[#77736C] mt-5">{t('ระบบเติมเงินเชื่อมต่อกับ Prime Shop ในเกมอัตโนมัติ เมื่อตรวจสอบสลิปสำเร็จ L2Blitz Coin จะถูกส่งเข้าตัวละครทันที', 'In-game Prime Shop top-up system. Verified slips automatically deliver L2Blitz Coin to your character.')}</p>
+        <p className="small-note text-[color:var(--accent-text)] font-semibold m-0">L2BLITZ / PLAYER CENTER</p>
+        <p className="body-copy text-[color:var(--text-secondary)] mt-5">{t('ระบบเติมเงินเชื่อมต่อกับ Prime Shop ในเกมอัตโนมัติ เมื่อตรวจสอบสลิปสำเร็จ L2Blitz Coin จะถูกส่งเข้าตัวละครทันที', 'In-game Prime Shop top-up system. Verified slips automatically deliver L2Blitz Coin to your character.')}</p>
       </div>
       <div className="col-span-12 lg:col-span-7"><h1 className="display-title">{t('เติมเงิน', 'Top Up')}<br/>BLITZ COIN</h1></div>
     </header>
 
     {!health && <div role="alert" className="surface-white border-l-4 border-[#B95348] p-5 mb-6"><TriangleAlert size={20} className="inline-block text-[#B95348] mr-2"/>{t('ระบบเติมเงินไม่พร้อมให้บริการชั่วคราว กรุณาติดต่อแอดมิน', 'Payment service is temporarily offline. Please contact admin.')}</div>}
-    {error && <div role="alert" className="bg-[#FFF3EE] border border-[#E97540] p-4 mb-5 text-[#8F3A1D]">{error}</div>}
+    {error && <div role="alert" className="bg-[#FFF3EE] border border-[color:var(--accent)] p-4 mb-5 text-[#8F3A1D]">{error}</div>}
     {success && <div role="status" className="bg-[#E9F3EF] border border-[#32846B] p-4 mb-5 text-[#225A4B]">{success}</div>}
 
     {!player ? <section className={panel}>
-      <p className="small-note text-[#C4531E] font-semibold mb-3">01 / GAME CONNECTION</p>
-      <div className="flex items-center gap-3 mb-3"><LockKeyhole size={24} className="text-[#C4531E]"/><h2 className="section-heading">{t('เชื่อมตัวละคร', 'Link Character')}</h2></div>
-      <p className="body-copy text-[#77736C] mb-7">{t('กดปุ่ม "เติมเงิน" ในหน้าต่าง Prime Shop ในเกมเพื่อเชื่อมต่ออัตโนมัติ หรือคุยกับ NPC 900108 เพื่อขอรหัสเชื่อมต่อ 8 หลัก (อายุ 5 นาที)', 'Click "เติมเงิน" in the in-game Prime Shop window for instant connection, or talk to NPC 900108 for an 8-digit login code (valid for 5 minutes).')}</p>
+      <p className="small-note text-[color:var(--accent-text)] font-semibold mb-3">01 / GAME CONNECTION</p>
+      <div className="flex items-center gap-3 mb-3"><LockKeyhole size={24} className="text-[color:var(--accent-text)]"/><h2 className="section-heading">{t('เชื่อมตัวละคร', 'Link Character')}</h2></div>
+      <p className="body-copy text-[color:var(--text-secondary)] mb-7">{t('กดปุ่ม "เติมเงิน" ในหน้าต่าง Prime Shop ในเกมเพื่อเชื่อมต่ออัตโนมัติ หรือคุยกับ NPC 900108 เพื่อขอรหัสเชื่อมต่อ 8 หลัก (อายุ 5 นาที)', 'Click "เติมเงิน" in the in-game Prime Shop window for instant connection, or talk to NPC 900108 for an 8-digit login code (valid for 5 minutes).')}</p>
       <form className="grid sm:grid-cols-[1fr_auto] gap-3 max-w-xl" onSubmit={linkGame}>
         <input className={field + ' text-center tracking-widest font-semibold'} aria-label={t('รหัสเชื่อม 8 หลัก', '8 digit code')} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{8}" maxLength={8} placeholder="00000000" required value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,'').slice(0,8))}/>
         <button type="submit" className="btn-primary justify-center" disabled={!health || busy || otp.length!==8}><ShieldCheck size={18}/>{t('เชื่อมต่อ', 'Connect')}</button>
@@ -484,13 +484,13 @@ export function TopUpPage() {
     </section> : <div className="space-y-5">
       <section className={panel}>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div><p className="small-note text-[#C4531E] mb-1">CONNECTED CHARACTER</p><h2 className="section-heading">{player.character}</h2><p className={muted+' mt-2'}>{t('บัญชี', 'Account')}: {player.account}</p></div>
+          <div><p className="small-note text-[color:var(--accent-text)] mb-1">CONNECTED CHARACTER</p><h2 className="section-heading">{player.character}</h2><p className={muted+' mt-2'}>{t('บัญชี', 'Account')}: {player.account}</p></div>
           <span className="inline-flex items-center gap-2 text-[#32846B] small-note font-semibold"><CheckCircle2 size={20}/>{t('เชื่อมต่อสำเร็จ', 'Verified')}</span>
         </div>
       </section>
 
       <section className={panel}>
-        <p className="small-note text-[#C4531E] font-semibold mb-4">02 / PACKAGE</p>
+        <p className="small-note text-[color:var(--accent-text)] font-semibold mb-4">02 / PACKAGE</p>
         <h2 className="section-heading">{t('เลือกแพ็กเกจ', 'Select Package')}</h2>
         {(() => {
           const hasPendingDelivery = history.some(o => o.status === 'APPROVED');
@@ -499,9 +499,9 @@ export function TopUpPage() {
               {prices.map(price=>{
                 const pack=tiers.find(x=>Number(x.price_thb)===price);
                 return <button key={price} disabled={busy||!pack||!!active||hasPendingDelivery} type="button" aria-pressed={selected===price} onClick={()=>setSelected(price)}
-                  className={'text-left border p-4 min-w-0 transition-colors disabled:opacity-40 '+(selected===price?'border-[#E97540] bg-[#FFF1E8]':'border-[#E8E3DB] bg-[#F7F5F0] hover:border-[#E97540]')}>
+                  className={'text-left border p-4 min-w-0 transition-colors disabled:opacity-40 '+(selected===price?'border-[color:var(--accent)] bg-[#FFF1E8]':'border-[color:var(--border)] bg-[var(--background)] hover:border-[color:var(--accent)]')}>
                   <strong className="block text-[22px] tabular-nums">{format(price)}</strong>
-                  <span className="small-note text-[#77736C]">{pack?format(Number(pack.coins)+Number(pack.bonus_coins)):'—'} Coin</span>
+                  <span className="small-note text-[color:var(--text-secondary)]">{pack?format(Number(pack.coins)+Number(pack.bonus_coins)):'—'} Coin</span>
                 </button>;
               })}
             </div>
@@ -517,7 +517,7 @@ export function TopUpPage() {
       {active && <section ref={sectionPromptPayRef} className={panel}>
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div>
-            <p className="small-note text-[#C4531E] font-semibold mb-1">03 / PROMPTPAY & RECEIPT</p>
+            <p className="small-note text-[color:var(--accent-text)] font-semibold mb-1">03 / PROMPTPAY & RECEIPT</p>
             <h2 className="section-heading">{t('ชำระและแนบสลิป', 'Pay & Upload Slip')}</h2>
           </div>
           {(active.status === 'CREATED' || active.status === 'PENDING_PAYMENT') && (
@@ -533,29 +533,29 @@ export function TopUpPage() {
           )}
         </div>
         <div className="grid md:grid-cols-[260px_1fr] gap-7 mt-7 items-start">
-          <div className="bg-[#F0EDE7] p-4"><img alt={t('QR PromptPay ตามยอดที่เลือก', 'PromptPay QR for selected amount')} width={228} height={228} className="bg-white block w-full" src={'/api/local/qr/'+active.amount+'.png'}/></div>
+          <div className="bg-[var(--surface-muted)] p-4"><img alt={t('QR PromptPay ตามยอดที่เลือก', 'PromptPay QR for selected amount')} width={228} height={228} className="bg-white block w-full" src={'/api/local/qr/'+active.amount+'.png'}/></div>
           <div className="space-y-4 min-w-0">
-            <div><p className={muted}>{t('ยอดที่ต้องชำระ', 'Amount')}</p><strong className="text-[32px] font-semibold text-[#C4531E] tabular-nums">฿{format(active.amount)}</strong></div>
+            <div><p className={muted}>{t('ยอดที่ต้องชำระ', 'Amount')}</p><strong className="text-[32px] font-semibold text-[color:var(--accent-text)] tabular-nums">฿{format(active.amount)}</strong></div>
             <div><p className={muted}>{t('ชื่อผู้รับ', 'Payee')}</p><strong className="body-copy">{active.recipientName}</strong></div>
             <div><p className={muted}>PromptPay</p><strong className="body-copy">{active.promptpayId}</strong></div>
-            <div><p className={muted}>{t('เลขอ้างอิงคำสั่งซื้อ', 'Order Reference')}</p><span className="small-note break-all font-mono text-[#524E48]">#{active.orderId}</span></div>
+            <div><p className={muted}>{t('เลขอ้างอิงคำสั่งซื้อ', 'Order Reference')}</p><span className="small-note break-all font-mono text-[color:var(--text-secondary)]">#{active.orderId}</span></div>
             <div><p className={muted}>{t('ตัวละครผู้รับ', 'Recipient')}</p><strong className="body-copy">👤 {active.characterName || player.character}</strong></div>
             {active.status && (() => {
               const s = getOrderStatus(active.status, t);
               return <div><p className={muted}>{t('สถานะคำสั่งซื้อ', 'Status')}</p><span className={`inline-block px-2.5 py-1 text-xs font-semibold rounded ${s.badgeClass}`}>{s.label}</span></div>;
             })()}
-            <p className="small-note text-[#8F3A1D] bg-[#FFF1E8] p-3 border-l-4 border-[#E97540]">{t('ก่อนโอนเงินจริง ตรวจว่าชื่อผู้รับในแอปธนาคารตรงกัน หากไม่ตรง ห้ามโอน', 'Verify bank payee name before transferring. Do not pay if mismatched.')}</p>
+            <p className="small-note text-[#8F3A1D] bg-[#FFF1E8] p-3 border-l-4 border-[color:var(--accent)]">{t('ก่อนโอนเงินจริง ตรวจว่าชื่อผู้รับในแอปธนาคารตรงกัน หากไม่ตรง ห้ามโอน', 'Verify bank payee name before transferring. Do not pay if mismatched.')}</p>
           </div>
         </div>
         {active.status === 'PENDING_REVIEW' ? (
-          <div className="border-t border-[#E8E3DB] mt-8 pt-7">
+          <div className="border-t border-[color:var(--border)] mt-8 pt-7">
             <div className="bg-[#E9F3EF] border border-[#32846B] p-4 text-[#225A4B] small-note">
               {t('ส่งสลิปเรียบร้อยแล้ว แอดมินกำลังตรวจสอบและจะอนุมัติเหรียญเข้าตัวละครให้ทันที', 'Slip submitted successfully. Awaiting payment verification.')}
             </div>
           </div>
         ) : (
-          <form onSubmit={submitSlip} className="border-t border-[#E8E3DB] mt-8 pt-7 max-w-2xl">
-            <label htmlFor="slip" className="font-semibold flex items-center gap-2 mb-3"><ImageUp size={20} className="text-[#C4531E]"/>{t('แนบรูปสลิป JPG / PNG / WebP', 'Upload payment receipt')}</label>
+          <form onSubmit={submitSlip} className="border-t border-[color:var(--border)] mt-8 pt-7 max-w-2xl">
+            <label htmlFor="slip" className="font-semibold flex items-center gap-2 mb-3"><ImageUp size={20} className="text-[color:var(--accent-text)]"/>{t('แนบรูปสลิป JPG / PNG / WebP', 'Upload payment receipt')}</label>
             <input id="slip" type="file" className={field} required accept="image/png,image/jpeg,image/webp" onChange={e=>setFile(e.target.files?.[0]||null)}/>
             <button className="btn-primary mt-5 justify-center" type="submit" disabled={busy||!file}>{t('ยืนยันการโอนและแนบสลิป', 'Verify & Submit Slip')}</button>
             <p className={muted+' mt-4'}>{t('ไม่เกิน 4 MB เมื่อตรวจสอบสลิปผ่านแล้ว ระบบจะส่ง L2Blitz Coin เข้าตัวละครอัตโนมัติ', 'Maximum 4 MB. Once verified, L2Blitz Coin is delivered to your character automatically.')}</p>
@@ -565,8 +565,8 @@ export function TopUpPage() {
 
       <section className={panel}>
         <div className="flex justify-between gap-3 items-center mb-5">
-          <h2 className="flex gap-2 items-center text-[22px] font-semibold"><ReceiptText className="text-[#C4531E]" size={24}/>{t('ประวัติเติมเงิน', 'Payment History')}</h2>
-          <button aria-label={t('โหลดรายการใหม่', 'Refresh')} className="text-[#C4531E] p-2 hover:bg-[#F0EDE7]" onClick={()=>void refresh()}><RefreshCw size={20}/></button>
+          <h2 className="flex gap-2 items-center text-[22px] font-semibold"><ReceiptText className="text-[color:var(--accent-text)]" size={24}/>{t('ประวัติเติมเงิน', 'Payment History')}</h2>
+          <button aria-label={t('โหลดรายการใหม่', 'Refresh')} className="text-[color:var(--accent-text)] p-2 hover:bg-[var(--surface-muted)]" onClick={()=>void refresh()}><RefreshCw size={20}/></button>
         </div>
         {history.length===0 ? <p className={muted}>{t('ยังไม่มีรายการ', 'No orders yet')}</p> : <div className="divide-y divide-[#E8E3DB]">{history.map(item=>{
           const st = getOrderStatus(item.status, t);
@@ -575,8 +575,8 @@ export function TopUpPage() {
             <div key={item.order_id} className="py-4 flex flex-wrap justify-between items-center gap-3">
               <div>
                 <strong className="text-[16px]">{format(item.coins)} Coin · ฿{format(item.price_thb)}</strong>
-                {item.char_name && <span className="small-note ml-2 text-[#C4531E] bg-[#F7F5F0] border border-[#E8E3DB] px-2 py-0.5 rounded-sm">👤 {item.char_name}</span>}
-                <p className="small-note text-[#77736C] font-mono mt-1">{t('เลขอ้างอิง', 'Ref')}: #{item.order_id.slice(0, 8)}...{item.order_id.slice(-4)}</p>
+                {item.char_name && <span className="small-note ml-2 text-[color:var(--accent-text)] bg-[var(--background)] border border-[color:var(--border)] px-2 py-0.5 rounded-sm">👤 {item.char_name}</span>}
+                <p className="small-note text-[color:var(--text-secondary)] font-mono mt-1">{t('เลขอ้างอิง', 'Ref')}: #{item.order_id.slice(0, 8)}...{item.order_id.slice(-4)}</p>
               </div>
               <div className="text-right">
                 <span className={`inline-block px-2.5 py-1 text-xs font-semibold rounded ${st.badgeClass}`}>{st.label}</span>
@@ -587,9 +587,9 @@ export function TopUpPage() {
         })}</div>}
       </section>
 
-      <button onClick={()=>void logout()} type="button" disabled={busy} className="flex gap-2 items-center small-note text-[#77736C] hover:text-[#C4531E]"><LogOut size={16}/>{t('ออกจากระบบเว็บไซต์', 'Log Out')}</button>
+      <button onClick={()=>void logout()} type="button" disabled={busy} className="flex gap-2 items-center small-note text-[color:var(--text-secondary)] hover:text-[color:var(--accent-text)]"><LogOut size={16}/>{t('ออกจากระบบเว็บไซต์', 'Log Out')}</button>
     </div>}
-    <p className="small-note text-[#77736C] mt-8 text-center">{t('ระบบเติมเงินอัตโนมัติ L2Blitz · เมื่อยืนยันการชำระเงินแล้ว เหรียญจะเข้าตัวละครทันที', 'L2Blitz Automated Top-Up System · Coins delivered immediately after verification.')}</p>
+    <p className="small-note text-[color:var(--text-secondary)] mt-8 text-center">{t('ระบบเติมเงินอัตโนมัติ L2Blitz · เมื่อยืนยันการชำระเงินแล้ว เหรียญจะเข้าตัวละครทันที', 'L2Blitz Automated Top-Up System · Coins delivered immediately after verification.')}</p>
 
     {/* Prominent Notification Modal */}
     {modal && (
@@ -608,13 +608,13 @@ export function TopUpPage() {
               ? 'border-[#32846B]'
               : modal.type === 'error'
               ? 'border-[#B95348]'
-              : 'border-[#E97540]'
+              : 'border-[color:var(--accent)]'
           }`}
         >
           <button
             type="button"
             onClick={() => setModal(null)}
-            className="absolute top-4 right-4 p-1.5 text-[#77736C] hover:text-[#1A1917] hover:bg-[#F0EDE7] transition-colors rounded-sm"
+            className="absolute top-4 right-4 p-1.5 text-[color:var(--text-secondary)] hover:text-[color:var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors rounded-sm"
             aria-label={t('ปิด', 'Close')}
           >
             <X size={20} />
@@ -632,16 +632,16 @@ export function TopUpPage() {
               </div>
             )}
             {modal.type === 'info' && (
-              <div className="w-16 h-16 rounded-full bg-[#FFF1E8] border-2 border-[#E97540] flex items-center justify-center mx-auto text-[#C4531E] shadow-sm mb-4">
+              <div className="w-16 h-16 rounded-full bg-[#FFF1E8] border-2 border-[color:var(--accent)] flex items-center justify-center mx-auto text-[color:var(--accent-text)] shadow-sm mb-4">
                 <ShieldCheck size={36} className="stroke-[2.5]" />
               </div>
             )}
 
-            <h3 id="notification-modal-title" className="text-[22px] sm:text-[24px] font-bold text-[#1A1917] tracking-tight">
+            <h3 id="notification-modal-title" className="text-[22px] sm:text-[24px] font-bold text-[color:var(--foreground)] tracking-tight">
               {modal.title}
             </h3>
 
-            <div className="mt-3 text-[#5C5852] text-[15px] sm:text-[16px] leading-relaxed whitespace-pre-line">
+            <div className="mt-3 text-[color:var(--text-secondary)] text-[15px] sm:text-[16px] leading-relaxed whitespace-pre-line">
               {modal.message}
             </div>
 
@@ -659,7 +659,7 @@ export function TopUpPage() {
                     ? 'bg-[#B95348] hover:bg-[#A14339]'
                     : modal.type === 'success'
                     ? 'bg-[#225A4B] hover:bg-[#1A453A]'
-                    : 'bg-[#E97540] hover:bg-[#CE6333]'
+                    : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)]'
                 }`}
               >
                 {modal.actionLabel || t('ตกลง', 'OK')}

@@ -1,18 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Brand Design Tokens (Mandatory Light Editorial Theme) */
-  --background: #F7F5F0;
-  --surface: #FFFFFF;
-  --surface-muted: #F0EDE7;
-  --foreground: #1A1917;
-  --text-secondary: #5C5852;
-  --border: #E8E3DB;
-  --accent: #E97540;
-  --accent-hover: #CE6333;
-  --accent-text: #C4531E;
-  --success: #32846B;
-  --error: #B95348;
+  /* Brand tokens are defined once in portal-shell.css. */
 
   /* Taste Skill v2 Alias Tokens */
   --bg: var(--background);
