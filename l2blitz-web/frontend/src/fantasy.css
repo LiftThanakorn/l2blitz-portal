@@ -151,3 +151,74 @@
  .realm-destinations {grid-template-columns:1fr}
  .realm-destination,.realm-destination:first-child,.realm-destination:last-child {grid-column:1;min-height:230px}
 }
+
+/* V3: Dawn — bright editorial MMORPG, inspired by the rhythm of game launch sites */
+.fantasy-portal{--background:#fbfaf6;--foreground:#202c39;--surface:#fff;--surface-muted:#f0f1ed;--text-secondary:#53636b;--border:#dbe1df;--accent:#b77b3d;--accent-hover:#92602e;--accent-text:#865728;--font-display:'IBM Plex Sans Thai','Geist',system-ui,sans-serif;background:#fbfaf6;color:var(--foreground)}
+.fantasy-portal .display-title,.fantasy-portal .section-heading{font-weight:700;letter-spacing:-.035em}
+.portal-header{background:#fbfaf6f2;border-bottom:1px solid #dbe1df;box-shadow:none}
+.portal-brand{color:#243949;font-family:var(--font-sans);letter-spacing:-.04em}.portal-brand small{color:#61717a;letter-spacing:.1em}
+.portal-emblem{color:#fff;background:#345a6d;border:0;clip-path:none;border-radius:8px}
+.portal-navigation a,.portal-footer a{color:#344b57}.portal-navigation a:hover,.portal-navigation a[aria-current="page"],.portal-footer a:hover{color:#a66b31;border-color:#b77b3d}
+.portal-language,.portal-menu-toggle{background:transparent;color:#253b48;border-color:#ccd6d8}
+.fantasy-portal .btn-primary,.portal-download{background:#27576c;color:#fff;border:1px solid #27576c;border-radius:6px;box-shadow:none}
+.fantasy-portal .btn-primary:hover,.portal-download:hover{background:#173c4f;color:#fff}
+.fantasy-portal .btn-ink,.fantasy-portal .btn-surface{background:#fff;color:#264454;border:1px solid #cbd6d7;border-radius:6px}
+.fantasy-portal .btn-surface:hover,.fantasy-portal .btn-ink:hover{background:#e9efed;color:#1b3645}
+.fantasy-portal .surface-white,.fantasy-portal .surface-stone,.fantasy-portal .arena-page .surface-white,.fantasy-portal .arena-page .surface-stone{border:1px solid #dce3e1;background:#fff;color:#202c39;border-radius:12px}
+.fantasy-portal .surface-stone{background:#f0f2ee}
+.fantasy-portal .surface-ink{background:#e8eff0;color:#263b49;border:0;border-radius:14px}
+.portal-hero{min-height:clamp(580px,80vh,800px);background:#dce8e9;border:0;isolation:isolate;align-items:center}
+.dawn-scene{position:absolute;inset:0;background:url('/assets/images/dawn-kingdom.svg') center/cover no-repeat;opacity:.96;z-index:-2}
+.portal-hero-art{inset:0 0 0 auto;width:66%;height:100%;object-position:78% center;filter:brightness(1.16) saturate(.83);mask-image:linear-gradient(90deg,transparent 0%,#000 32%);z-index:-1;animation:dawn-pan 16s ease-in-out infinite alternate}
+.portal-hero::after{z-index:-1;background:linear-gradient(90deg,#f6f5eaf5 0%,#f6f5eac7 28%,#f6f5ea10 64%),linear-gradient(0deg,#fbfaf6 0%,transparent 22%);}
+.hero-orbit{position:absolute;width:440px;height:440px;border:1px solid #ffffff9c;border-radius:50%;left:-150px;top:12%;z-index:0;pointer-events:none;animation:dawn-orbit 14s linear infinite}
+.hero-orbit::after{content:"";position:absolute;top:35px;left:50px;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 14px 4px #fff}
+.portal-hero-content{padding:90px clamp(24px,6vw,95px);animation:dawn-enter .9s cubic-bezier(.2,.7,.2,1) both}
+.portal-hero-content .hero-kicker{color:#376172;letter-spacing:.21em}.hero-kicker::before{background:#376172}
+.fantasy-portal .portal-hero-title{font-family:var(--font-sans);font-size:clamp(58px,9.3vw,130px);font-weight:900;line-height:.86;letter-spacing:-.075em;color:#234353;background:none;-webkit-text-fill-color:currentColor;filter:none;text-shadow:none;margin:28px 0}
+.portal-hero-title span{font-size:.19em;letter-spacing:.27em;color:#54707b;margin-top:24px}
+.portal-hero-content .hero-copy{color:#2d4754;max-width:420px;font-size:18px}
+.portal-hero-buttons .btn-primary,.portal-hero-buttons .btn-ink{clip-path:none}
+.portal-status{color:#36535f}.portal-status::before{background:#b77b3d;box-shadow:none}
+.realm-strip{background:#fff;border:1px solid #dbe4e2;box-shadow:0 10px 30px #294e5b0e;border-radius:12px;margin-top:-40px}
+.realm-strip>div,.realm-strip>a{border-color:#dce4e2}.realm-strip span{color:#5d717b}.realm-strip strong{font-family:var(--font-sans);color:#203c49}.realm-strip>a{color:#27576c;font-weight:700}
+.battle-gateway{margin-top:54px;gap:18px}.battle-link{border:0;border-radius:12px;box-shadow:none;min-height:240px;background-position:center 45%;padding:28px}
+.battle-link::after,.realm-destination::after{display:none}.battle-link:hover,.realm-destination:hover{box-shadow:0 10px 25px #243f4e18}
+.battle-rank{background-image:linear-gradient(90deg,#173649da,#17364910),url('/assets/images/hero-pvp.webp')}
+.battle-oly{background-image:linear-gradient(90deg,#173649da,#17364910),url('/assets/images/olympiad-duel.webp')}
+.battle-link h2{font-weight:700;color:#fff}.battle-link p{color:#f1f7fa}.battle-link>span,.battle-link b{color:#f9e5bf}
+.realm-destination{border:0;border-radius:12px;min-height:280px}.realm-destination::before{background:linear-gradient(0deg,#142d3bea 0%,#142d3b55 48%,transparent 100%)}
+.fantasy-portal #home .realm-destination-copy h3{color:#fff}.fantasy-portal #home .realm-destination-copy p{color:#eef3f5}.realm-destination-copy .realm-index,.realm-more{color:#f9e5bf}
+.portal-section:not(.portal-payment){background:none;border-top:1px solid #dce4e2;padding-top:48px}
+.portal-section-marker{color:#587782;letter-spacing:.16em}.portal-section-marker::before{border-color:#b77b3d}.portal-section-marker i{background:linear-gradient(90deg,#d0dddc,transparent)}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="text-[#1A1917]"],[class~="text-[#171717]"],[class~="text-[#F7F5F0]"]){color:#243b49}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="text-[#524E48]"],[class~="text-[#77736C]"],[class~="text-[#5C5852]"],[class~="text-[#57534E]"],[class~="text-[#E8E3DB]"],[class~="text-[#BAB3AA]"]){color:#53636b}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="text-[#E97540]"],[class~="text-[#C4531E]"]){color:#8d5a27}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="bg-[#F0EDE7]"],[class~="bg-[#E8E3DB]"],[class~="bg-[#F7F5F0]"]){background:#edf1ed}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) [class~="bg-[#1A1917]"]{background:#244e60;color:white}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) [class~="bg-[#E97540]"]{background:#27576c;color:white}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="border-[#E8E3DB]"],[class~="border-[#F0EDE7]"],[class~="border-[#D9D3C9]"]){border-color:#dbe2df}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) [class~="border-[#E97540]"]{border-color:#27576c}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is(input,select){color:#243b49;background:#fff;border-color:#ccd8d8}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="bg-[#E9F3EF]"],[class~="bg-[#FFF1E8]"],[class~="bg-[#FFF9E6]"]){background:#e9f1e9}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) :is([class~="text-[#225A4B]"],[class~="text-[#32846B]"]){color:#216b54}
+.fantasy-portal :is(#home,.portal-section:not(.portal-payment)) [class~="text-[#8F6B1D]"]{color:#825b22}
+.portal-payment{color:#243b49}
+.portal-footer{background:#e9efee;border-color:#dce4e2}.portal-footer strong{font-family:var(--font-sans);color:#264656}.portal-footer p{color:#53636b}
+@keyframes dawn-pan{from{transform:scale(1.01) translateX(0)}to{transform:scale(1.075) translateX(-.7%)}}
+@keyframes dawn-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dawn-orbit{to{transform:rotate(360deg)}}
+@supports(animation-timeline:view()){.battle-link,.realm-destination,.portal-section-marker{animation:dawn-enter linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media(max-width:760px){.portal-hero{min-height:660px;align-items:flex-end}.portal-hero-art{width:100%;height:65%;object-position:74% center;mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}.portal-hero::after{background:linear-gradient(0deg,#fbfaf6 3%,#f5f2e4e8 35%,#f5f2e420 76%)}.portal-hero-content{padding:30px 24px 82px}.hero-orbit{display:none}.portal-hero-title span{margin-top:16px}.realm-strip>div,.realm-strip>a{border-color:#dce4e2}.portal-navigation{border-color:#dbe4e2}.battle-gateway{margin-top:30px}}
+@media(prefers-reduced-motion:reduce){.fantasy-portal *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.fantasy-portal .portal-hero-title{letter-spacing:-.045em}
+.dawn-intro{margin-top:58px}
+.dawn-intro-inner{min-height:305px;border-radius:14px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#f7f6edf5 0%,#f7f6edc7 38%,transparent 70%),url('/assets/images/dawn-kingdom.svg') 65% center/cover no-repeat}
+.dawn-intro-copy{padding:44px clamp(24px,5vw,70px);max-width:630px;color:#243b49}
+.dawn-intro-copy .hero-kicker{display:flex;align-items:center;gap:12px;letter-spacing:.17em;font-size:11px;font-weight:700;color:#376172}
+.dawn-intro-copy h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;font-weight:700;margin:15px 0}
+.dawn-intro-copy p{color:#36535f;margin:0 0 20px}
+@supports(animation-timeline:view()){.dawn-intro-inner{animation:dawn-enter linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media(max-width:760px){.dawn-intro{margin-top:32px}.dawn-intro-inner{min-height:330px;background:linear-gradient(0deg,#f7f6ed 0%,#f7f6edb0 45%,transparent 100%),url('/assets/images/dawn-kingdom.svg') 72% center/cover no-repeat;align-items:end}.dawn-intro-copy{padding:24px}}
+
+@media(max-width:760px){.portal-hero{min-height:0;padding-top:245px;align-items:flex-end}.portal-hero-art{height:340px;mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}.portal-hero::after{background:linear-gradient(0deg,#fbfaf6 0%,#fbfaf6 52%,transparent 76%)}.portal-hero-content{margin:0 auto;padding:8px 24px 70px}.portal-hero-content .hero-kicker{font-size:10px}.fantasy-portal .portal-hero-title{font-size:clamp(48px,14vw,85px);margin:18px 0}.portal-hero-title span{font-size:.23em;margin-top:14px}.portal-hero-content .hero-copy{font-size:16px;margin-bottom:20px}.portal-hero-buttons{gap:8px}.portal-hero-buttons .btn-primary,.portal-hero-buttons .btn-ink{padding:10px 16px;min-height:46px}.portal-status{margin-top:18px}}

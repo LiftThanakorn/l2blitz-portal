@@ -141,11 +141,11 @@ export function HomePage() {
 
   return (
     <div className="portal-home pb-12">
-      <section className="portal-hero">
+      <section className="portal-hero"><div className="dawn-scene" aria-hidden="true"/><div className="hero-orbit" aria-hidden="true"/>
         <img src="/assets/images/hero-pvp.webp" width={1920} height={1080} fetchPriority="high" alt="" className="portal-hero-art" />
         <div className="portal-hero-content">
           <p className="hero-kicker">LINEAGE II · HIGH FIVE</p>
-          <div className="hero-crest" aria-hidden="true"><span>Ⅱ</span></div><h1 className="portal-hero-title">L2BLITZ<span>PVP</span></h1>
+          <h1 className="portal-hero-title">L2BLITZ<span>HIGH FIVE PVP</span></h1>
           <p className="hero-copy">{t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม ต่อสู้ และชิงความเป็นหนึ่งใน High Five', 'High Five Instant PvP built around farming, combat and competition.')}</p>
           <div className="portal-hero-buttons">
             <Link to="/#downloads" className="btn-primary">{t('ดาวน์โหลด / ติดตั้ง', 'Download / Install')}</Link>
@@ -162,6 +162,16 @@ export function HomePage() {
         <div><span>RAID DROP</span><strong>{raid}</strong></div>
         <a href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer">DISCORD <span aria-hidden="true">↗</span></a>
       </div>
+      <section className="dawn-intro editorial-frame">
+        <div className="dawn-intro-inner">
+          <div className="dawn-intro-copy">
+            <p className="hero-kicker">THE HIGH FIVE EXPERIENCE</p>
+            <h2>{t('ตำนานบทใหม่ เริ่มที่คุณ', 'Your next legend starts here.')}</h2>
+            <p>{t('ฟาร์ม สะสมอุปกรณ์ และพิสูจน์ฝีมือในโลก High Five', 'Farm, gear up and prove your skill in the world of High Five.')}</p>
+            <Link to="/#info" className="btn-primary">{t('สำรวจเซิร์ฟเวอร์','Explore the server')}</Link>
+          </div>
+        </div>
+      </section>
       <div className="battle-gateway editorial-frame">
         <Link to="/rankings" className="battle-link battle-rank"><span>01 / HALL OF FAME</span><h2>{t('อันดับผู้เล่น','Rankings')}</h2><p>{t('PvP · PK · แคลน','PvP · PK · Clans')}</p><b>{t('ดูอันดับทั้งหมด','View rankings')} →</b></Link>
         <Link to="/olympiad" className="battle-link battle-oly"><span>02 / GRAND OLYMPIAD</span><h2>{t('โอลิมเพียด','Olympiad')}</h2><p>{t('การแข่งขัน · ฮีโร่','Competition · Heroes')}</p><b>{t('เข้าสู่โอลิมเพียด','Enter Olympiad')} →</b></Link>
