@@ -1,0 +1,52 @@
+/* Ascension: a new page composition, not a recolour of Dawn. */
+.ascension-home{--ink:#26384f;--muted:#596b7d;--paper:#faf9f5;--accent:#305b8d;background:var(--paper);color:var(--ink);padding-bottom:60px}
+.ascension-stage{height:calc(100svh - 70px);min-height:640px;max-height:1020px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#cbdce8}
+.ascension-stage .ascension-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;mask-image:none;filter:brightness(1.15) saturate(.86);z-index:-3;animation:ascension-camera 23s ease-in-out infinite alternate}
+.ascension-stage-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#e1edf8aa 0%,transparent 32%,transparent 52%,#edf3f3b0 77%,#faf9f5 100%)}
+.ascension-stage-top{display:flex;justify-content:space-between;width:100%;padding:24px clamp(20px,5vw,72px);font-size:11px;font-weight:700;letter-spacing:.25em;color:#203c55}
+.fantasy-portal .ascension-wordmark{position:absolute;top:12%;left:0;width:100%;text-align:center;margin:0;color:#f9f9ff;font-size:clamp(74px,17.4vw,270px);line-height:.82;letter-spacing:-.055em;font-family:Arial,Helvetica,sans-serif;font-weight:900;filter:drop-shadow(0 3px 18px #344c6a30);animation:ascension-title 1.3s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
+.ascension-stage-bottom{position:relative;text-align:center;width:100%;margin-top:auto;padding:0 16px 34px;animation:ascension-in 1s .2s both}
+.ascension-slogan{font-weight:800;font-size:clamp(24px,3.2vw,46px);line-height:1.2;margin:0 auto 22px;color:#243950;letter-spacing:-.035em}
+.ascension-actions{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.ascension-actions .btn-primary,.ascension-start .btn-primary{border-radius:100px;background:#284c77;color:#fff;border:0;padding:15px 28px;font-size:16px;min-width:172px;display:inline-flex;justify-content:space-between;align-items:center;gap:25px}
+.ascension-actions .btn-primary:hover,.ascension-start .btn-primary:hover{background:#18375a}
+.ascension-secondary,.ascension-text-link{text-decoration:none;color:#263e57;font-weight:700;font-size:15px;border-bottom:1px solid #8798a9;padding-bottom:4px}
+.ascension-status{font-size:12px;color:#526578;margin-top:22px;display:inline-flex;gap:8px;align-items:center}
+.ascension-status i{display:block;border-radius:50%;width:7px;height:7px;background:#aa8244}
+.ascension-status[data-state="online"] i{background:#268d63}.ascension-status[data-state="offline"] i{background:#a74747}
+.ascension-sparks{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.ascension-sparks i{position:absolute;left:calc(9% + var(--n)*11%);top:calc(40% + var(--n)*5%);width:7px;height:3px;opacity:0;background:#fff9de;border-radius:50%;box-shadow:0 0 8px #fff;animation:ascension-drift 12s linear infinite;animation-delay:calc(var(--n)*-1.7s)}
+.ascension-ticker{margin:0 auto;max-width:1300px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:24px 24px;border-bottom:1px solid #dbe1e5}
+.ascension-ticker>span{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid #dbe1e5;flex-wrap:wrap;text-align:center}
+.ascension-ticker>span:last-child{border:0}.ascension-ticker small{font-size:10px;color:#657a8b;letter-spacing:.1em}.ascension-ticker b{font-size:20px;color:#27405a}
+.ascension-intro{text-align:center;padding:clamp(70px,10vw,150px) 24px 100px;max-width:1050px;margin:auto}
+.ascension-eyebrow{font-size:11px;color:#54738a;font-weight:700;letter-spacing:.2em;margin:0 0 18px}
+.fantasy-portal .ascension-intro h2,.fantasy-portal .ascension-explore h2,.fantasy-portal .ascension-competition h2,.fantasy-portal .ascension-start h2{font-family:var(--font-sans);font-size:clamp(32px,5.2vw,76px);font-weight:800;line-height:1.14;letter-spacing:-.045em;margin:0 0 22px}
+.ascension-intro h2 em{font-style:normal;color:#819caf;font-weight:500}
+.ascension-intro>p:not(.ascension-eyebrow){max-width:590px;margin:0 auto 25px;color:#596b7d;font-size:18px}
+.ascension-explore{max-width:1360px;margin:auto;padding:0 clamp(20px,4vw,64px) 100px}
+.ascension-explore-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.fantasy-portal .ascension-explore-heading h2{font-size:clamp(28px,4.5vw,57px);margin:0}
+.ascension-feature{display:grid;grid-template-columns:1.9fr 1fr;gap:30px}
+.ascension-feature-image{min-height:440px;position:relative;isolation:isolate;overflow:hidden;border-radius:4px;background:#bcc8cd;display:flex;align-items:end;animation:ascension-scene .6s cubic-bezier(.22,1,.36,1) both}
+.ascension-feature-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ascension-feature-image::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#192c43e8,transparent 70%)}
+.ascension-feature-copy{padding:36px;color:white}.ascension-feature-copy small{font-size:11px;letter-spacing:.15em;color:#e8dfc3}
+.fantasy-portal .ascension-feature-copy h3{font-size:clamp(25px,3.4vw,45px);font-weight:700;margin:10px 0 6px;color:#fff}.ascension-feature-copy p{color:#eef4f7;margin:0 0 14px}.ascension-feature-copy a{color:white;font-weight:700;text-decoration:none;border-bottom:1px solid #ffffff99}
+.ascension-feature-tabs{display:flex;flex-direction:column;justify-content:center}
+.ascension-feature-tabs button{display:grid;grid-template-columns:40px 1fr 24px;align-items:center;text-align:left;gap:10px;min-height:85px;border:0;border-bottom:1px solid #d8e0e4;background:transparent;color:#516879;cursor:pointer;padding:18px 8px;transition:background .25s,color .25s}
+.ascension-feature-tabs button[aria-pressed="true"]{color:#244769;border-bottom:2px solid #345c8a;background:#e9eff2}.ascension-feature-tabs button span{font-size:13px}.ascension-feature-tabs button strong{font-size:clamp(16px,2vw,26px);font-weight:650}.ascension-feature-tabs button:hover{background:#edf0f0}
+.ascension-competition{background:#eaf0f1;display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:clamp(45px,7vw,95px) max(24px,calc((100% - 1230px)/2));align-items:center}
+.fantasy-portal .ascension-competition h2{font-size:clamp(30px,4.6vw,60px)}.ascension-competition p:not(.ascension-eyebrow){color:#596b7d}
+.ascension-competition-links.battle-gateway{margin:0;display:flex;flex-direction:column;gap:0}
+.ascension-competition-links a{display:grid;grid-template-columns:32px 1fr auto;grid-template-rows:auto auto;gap:4px 12px;align-items:center;padding:25px 0;border-bottom:1px solid #b9c9d1;color:#253e55;text-decoration:none}
+.ascension-competition-links a>span{grid-row:1/3;color:#7a96a8;font-size:12px}.ascension-competition-links strong{font-size:clamp(20px,2.8vw,35px);letter-spacing:-.02em}.ascension-competition-links small{grid-column:2;font-size:12px;color:#596b7d}.ascension-competition-links b{grid-column:3;grid-row:1/3;border-radius:50%;width:42px;height:42px;border:1px solid #a3b8c4;display:grid;place-items:center;transition:transform .25s}.ascension-competition-links a:hover b{transform:rotate(12deg) translate(3px,-3px)}
+.ascension-start{max-width:1280px;margin:100px auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);padding:0 24px;align-items:center}
+.ascension-start img{width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:4px}.fantasy-portal .ascension-start h2{font-size:clamp(30px,4vw,54px)}.ascension-start p:not(.ascension-eyebrow){color:#596b7d;margin:0 0 24px}
+@keyframes ascension-title{from{opacity:0;transform:translateY(42px) scale(.98);letter-spacing:.04em}to{opacity:1;transform:none;letter-spacing:-.055em}}
+@keyframes ascension-camera{from{transform:scale(1.01)}to{transform:scale(1.09) translate(-1.2%,.5%)}}
+@keyframes ascension-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes ascension-drift{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:.9}80%{opacity:.75}100%{opacity:0;transform:translate(180px,-360px) rotate(150deg)}}
+@keyframes ascension-scene{from{opacity:.25;clip-path:inset(0 12% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@supports(animation-timeline:view()){.ascension-intro,.ascension-explore-heading,.ascension-start{animation:ascension-in linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@media(max-width:760px){.ascension-stage{height:calc(100svh - 70px);min-height:560px;max-height:730px}.ascension-stage .ascension-art{height:100%;object-position:58% center}.ascension-stage-shade{background:linear-gradient(180deg,#e1edf8b0,transparent 30%,transparent 42%,#f1f4f2ce 73%,#faf9f5 100%)}.ascension-stage-top{letter-spacing:.08em;font-size:9px}.fantasy-portal .ascension-wordmark{font-size:20vw;top:15%}.ascension-stage-bottom{padding-bottom:28px}.ascension-slogan{font-size:25px}.ascension-actions{gap:12px}.ascension-actions .btn-primary{min-width:145px;font-size:14px;padding:12px 18px}.ascension-secondary{font-size:12px}.ascension-ticker{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px}.ascension-ticker>span{border:0;justify-content:flex-start}.ascension-ticker b{font-size:16px}.ascension-intro{padding:60px 20px}.ascension-intro>p:not(.ascension-eyebrow){font-size:16px}.ascension-explore{padding-bottom:65px}.ascension-explore-heading{display:block}.ascension-feature{grid-template-columns:1fr;gap:12px}.ascension-feature-image{min-height:310px}.ascension-feature-copy{padding:24px}.ascension-feature-tabs button{min-height:58px;padding:10px}.ascension-competition{grid-template-columns:1fr;gap:10px}.ascension-start{grid-template-columns:1fr;gap:24px;margin:65px auto}}
+@media(prefers-reduced-motion:reduce){.ascension-home *{animation:none!important;transition:none!important}}

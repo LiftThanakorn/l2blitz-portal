@@ -139,99 +139,55 @@ export function HomePage() {
       : t('ไม่ทราบสถานะ', 'Unknown');
   const count = (value: number | null | undefined) => value == null ? '—' : value.toLocaleString();
 
+  const [feature, setFeature] = useState(0);
+  const current = DESTINATIONS[feature];
+  const [heroSrc,setHeroSrc] = useState('/assets/images/ascension-hero.webp');
   return (
-    <div className="portal-home pb-12">
-      <section className="portal-hero"><div className="dawn-scene" aria-hidden="true"/><div className="hero-orbit" aria-hidden="true"/>
-        <img src="/assets/images/hero-pvp.webp" width={1920} height={1080} fetchPriority="high" alt="" className="portal-hero-art" />
-        <div className="portal-hero-content">
-          <p className="hero-kicker">LINEAGE II · HIGH FIVE</p>
-          <h1 className="portal-hero-title">L2BLITZ<span>HIGH FIVE PVP</span></h1>
-          <p className="hero-copy">{t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม ต่อสู้ และชิงความเป็นหนึ่งใน High Five', 'High Five Instant PvP built around farming, combat and competition.')}</p>
-          <div className="portal-hero-buttons">
-            <Link to="/#downloads" className="btn-primary">{t('ดาวน์โหลด / ติดตั้ง', 'Download / Install')}</Link>
-            <Link to="/#info" className="btn-ink">{t('ข้อมูลเซิร์ฟเวอร์', 'Server Information')}</Link>
-          </div>
-          <p className="portal-status" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status : "unknown"}>{t('สถานะเซิร์ฟเวอร์', 'Server status')}: <strong>{statusLabel}</strong></p>
+    <div className="ascension-home">
+      <section className="ascension-stage" aria-labelledby="ascension-title">
+        <img className="portal-hero-art ascension-art" src={heroSrc} onError={()=>setHeroSrc('/assets/images/hero-pvp.webp')} alt="" fetchPriority="high"/>
+        <div className="ascension-stage-shade" aria-hidden="true"/>
+        <div className="ascension-sparks" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{'--n':i} as React.CSSProperties}/>)}</div>
+        <div className="ascension-stage-top"><span>LINEAGE II</span><span>HIGH FIVE / INSTANT PVP</span></div>
+        <h1 id="ascension-title" className="ascension-wordmark">L2BLITZ</h1>
+        <div className="ascension-stage-bottom">
+          <p className="ascension-slogan">{t('ทุกชัยชนะ เริ่มต้นที่นี่','YOUR LEGEND BEGINS HERE')}</p>
+          <div className="ascension-actions"><Link to="/#downloads" className="btn-primary">{t('เริ่มเล่นเกม','Play now')} <span>↗</span></Link><Link to="/#info" className="ascension-secondary">{t('สำรวจโลกของเกม','Discover the world')} ↓</Link></div>
+          <div className="ascension-status" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status : 'unknown'}><i/>{statusLabel}</div>
         </div>
       </section>
-
-      <div className="realm-strip">
-        <div><span>CHRONICLE</span><strong>HIGH FIVE</strong></div>
-        <div><span>EXP / SP</span><strong>{exp}</strong></div>
-        <div><span>{t('ออนไลน์','ONLINE')}</span><strong>{count(stats?.playersOnline)}</strong></div>
-        <div><span>RAID DROP</span><strong>{raid}</strong></div>
-        <a href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer">DISCORD <span aria-hidden="true">↗</span></a>
+      <div className="ascension-ticker">
+        <span><small>CHRONICLE</small><b>High Five</b></span>
+        <span><small>EXP / SP</small><b>{exp}</b></span>
+        <span><small>{t('ออนไลน์','ONLINE')}</small><b>{count(stats?.playersOnline)}</b></span>
+        <span><small>{t('ตัวละครทั้งหมด','CHARACTERS')}</small><b>{count(stats?.totalCharacters)}</b></span>
+        <span><small>RAID DROP</small><b>{raid}</b></span>
       </div>
-      <section className="dawn-intro editorial-frame">
-        <div className="dawn-intro-inner">
-          <div className="dawn-intro-copy">
-            <p className="hero-kicker">THE HIGH FIVE EXPERIENCE</p>
-            <h2>{t('ตำนานบทใหม่ เริ่มที่คุณ', 'Your next legend starts here.')}</h2>
-            <p>{t('ฟาร์ม สะสมอุปกรณ์ และพิสูจน์ฝีมือในโลก High Five', 'Farm, gear up and prove your skill in the world of High Five.')}</p>
-            <Link to="/#info" className="btn-primary">{t('สำรวจเซิร์ฟเวอร์','Explore the server')}</Link>
-          </div>
+      <section className="ascension-intro">
+        <p className="ascension-eyebrow">01 / THE WORLD</p>
+        <h2>{t('กลับสู่โลกที่คุณหลงรัก','The world you remember.')}<br/><em>{t('เริ่มตำนานบทใหม่','A new legend to write.')}</em></h2>
+        <p>{t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม สะสมอุปกรณ์ และพิสูจน์ฝีมือใน High Five','A High Five Instant PvP realm built for farming, gearing up and proving your skill.')}</p>
+        <Link to="/#info" className="ascension-text-link">{t('ข้อมูลเซิร์ฟเวอร์','Explore server features')} ↗</Link>
+      </section>
+      <section className="ascension-explore" aria-label={t('สำรวจโลก','Explore the world')}>
+        <div className="ascension-explore-heading"><p className="ascension-eyebrow">02 / GAMEPLAY</p><h2>{t('เลือกเส้นทางของคุณ','Choose your path.')}</h2></div>
+        <div className="ascension-feature">
+          <div className="ascension-feature-image" key={current.image}><img src={'/assets/images/'+current.image} alt="" loading="lazy"/><div className="ascension-feature-copy"><small>{current.index} / {current.en}</small><h3>{t(current.th,current.en)}</h3><p>{t(current.descTh,current.descEn)}</p><Link to={current.to}>{t('ดูรายละเอียด','Explore')} ↗</Link></div></div>
+          <div className="ascension-feature-tabs" aria-label={t('เลือกประเภทกิจกรรม','Choose activity')}>{DESTINATIONS.map((item,i)=><button type="button" key={item.to} aria-pressed={i===feature} onClick={()=>setFeature(i)}><span>{item.index}</span><strong>{t(item.th,item.en)}</strong><span>{i===feature?'−':'+'}</span></button>)}</div>
         </div>
       </section>
-      <div className="battle-gateway editorial-frame">
-        <Link to="/rankings" className="battle-link battle-rank"><span>01 / HALL OF FAME</span><h2>{t('อันดับผู้เล่น','Rankings')}</h2><p>{t('PvP · PK · แคลน','PvP · PK · Clans')}</p><b>{t('ดูอันดับทั้งหมด','View rankings')} →</b></Link>
-        <Link to="/olympiad" className="battle-link battle-oly"><span>02 / GRAND OLYMPIAD</span><h2>{t('โอลิมเพียด','Olympiad')}</h2><p>{t('การแข่งขัน · ฮีโร่','Competition · Heroes')}</p><b>{t('เข้าสู่โอลิมเพียด','Enter Olympiad')} →</b></Link>
-      </div>
-      <LaunchCountdown />
-
-      <section className="editorial-frame mt-20">
-        <div className="editorial-axis-grid mb-7">
-          <div className="col-span-12 lg:col-start-6 lg:col-span-7">
-            <h2 className="section-heading">{t('ภาพรวมเซิร์ฟเวอร์', 'At a Glance')}</h2>
-            <p className="body-copy text-[#77736C] mt-2">{PUBLIC_CHARACTER_DATA_ENABLED ? t('จำนวนผู้เล่นและข้อมูลสำคัญของเซิร์ฟเวอร์', 'Player activity and essential server details.') : t('จำนวนผู้เล่นจะแสดงหลังเปิดจริง โดยยังคงแสดงส่วนอื่นของเว็บไซต์ตามปกติ', 'Player counts will appear at official launch; the rest of the website remains available.')}</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-          {[
-            { key: 'online', th: 'ตัวละครออนไลน์', en: 'Characters Online', value: count(stats?.playersOnline) },
-            { key: 'characters', th: 'ตัวละครทั้งหมด', en: 'Total Characters', value: count(stats?.totalCharacters) },
-            { key: 'exp', th: 'EXP / SP', en: 'EXP / SP', value: exp },
-            { key: 'raid', th: 'ไอเทมดรอปจากบอส', en: 'Boss Item Drops', value: raid },
-          ].map((card) => (
-            <div key={card.key} className="surface-white p-5 sm:p-7 min-w-0">
-              <p className="small-note text-[#77736C] m-0">{t(card.th, card.en)}</p>
-              <p className="text-[25px] sm:text-[32px] font-semibold text-[#1A1917] tabular-nums mt-4 mb-0 break-words">{card.value}</p>
-            </div>
-          ))}
+      <section className="ascension-competition">
+        <div><p className="ascension-eyebrow">03 / COMPETITION</p><h2>{t('ให้ชื่อของคุณเป็นตำนาน','Make your name legendary.')}</h2><p>{t('ติดตามอันดับและการแข่งขันของเซิร์ฟเวอร์','Discover the realm’s rankings and competitions.')}</p></div>
+        <div className="battle-gateway ascension-competition-links">
+          <Link to="/rankings"><span>01</span><strong>{t('อันดับผู้เล่น','Rankings')}</strong><small>PvP / PK / Clans</small><b>↗</b></Link>
+          <Link to="/olympiad"><span>02</span><strong>{t('โอลิมเพียด','Olympiad')}</strong><small>Grand Olympiad / Heroes</small><b>↗</b></Link>
         </div>
       </section>
-
-      <section className="editorial-frame mt-20">
-        <div className="editorial-axis-grid mb-7">
-          <div className="col-span-12 lg:col-start-6 lg:col-span-7">
-            <h2 className="section-heading">{t('สำรวจ L2Blitz', 'Explore L2Blitz')}</h2>
-            <p className="body-copy text-[#77736C] mt-2">{t('ข้อมูลพื้นที่ฟาร์ม บอส กิจกรรม และอันดับผู้เล่นของเซิร์ฟเวอร์', 'Farm zones, bosses, events and player rankings.')}</p>
-          </div>
-        </div>
-        <div className="realm-destinations">
-          {DESTINATIONS.map((item) => (
-            <Link to={item.to} key={item.to} className="realm-destination no-underline group"><img src={"/assets/images/"+item.image} loading="lazy" alt="" /><div className="realm-destination-copy"><span className="realm-index">{item.index} / {item.en.toUpperCase()}</span>
-              <h3 className="text-[22px] font-semibold text-[#1A1917] m-0 group-hover:text-[#E97540]">{t(item.th, item.en)}</h3>
-              <p className="body-copy text-[#77736C] mt-3 mb-0">{t(item.descTh, item.descEn)}</p><span className="realm-more">{t("สำรวจ","Explore")} →</span></div>
-            </Link>
-          ))}
-        </div>
+      <section className="ascension-start">
+        <img src="/assets/images/farm-zone.webp" alt="" loading="lazy"/>
+        <div><p className="ascension-eyebrow">04 / START PLAYING</p><h2>{t('พร้อมสำหรับการผจญภัย','Ready for your adventure?')}</h2><p>{t('เลือกอุปกรณ์ +6 รับ 10 ล้าน Adena และยาฟื้นฟู ก่อนออกฟาร์มผ่าน Alt+B','Claim +6 starter gear, 10M Adena and potions, then enter a farm zone through Alt+B.')}</p><Link to="/#downloads" className="btn-primary">{t('ดาวน์โหลดเกม','Download game')} ↗</Link></div>
       </section>
-
-      <section className="editorial-frame mt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <figure className="lg:col-span-6 surface-stone m-0 overflow-hidden">
-            <img src="/assets/images/farm-zone.webp" width={1600} height={1200} loading="lazy" alt={t('ภาพประกอบพื้นที่ฟาร์ม High Five', 'High Five farm-zone artwork')} className="w-full h-full object-cover block" />
-          </figure>
-          <div className="lg:col-span-6 surface-ink p-8 sm:p-12 flex flex-col justify-between">
-            <div>
-              <p className="small-note font-semibold text-[#E97540] mb-5">START HERE</p>
-              <h2 className="section-heading text-[#F7F5F0]">{t('เริ่มต้นด้วย Starter Pack', 'Start with the Starter Pack')}</h2>
-              <p className="lead-statement text-[#E8E3DB] mt-5">{t('เลือกอุปกรณ์ +6 และรับ 10 ล้าน Adena พร้อมยาฟื้นฟู จากนั้นเข้าสู่ FARMZONE ผ่าน Alt+B', 'Claim +6 starter equipment, 10M Adena and potions, then travel to a FARMZONE through Alt+B.')}</p>
-            </div>
-            <Link to="/#info" className="btn-primary self-start mt-8">{t('ดูรายละเอียด', 'View Details')}</Link>
-          </div>
-        </div>
-      </section>
+      <LaunchCountdown/>
     </div>
   );
 }

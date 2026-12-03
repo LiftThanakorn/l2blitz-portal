@@ -13,6 +13,7 @@ import { DownloadsPage } from './pages/DownloadsPage';
 import { TopUpPage } from './pages/TopUpPage';
 import { PUBLIC_TOPUP_ENABLED } from './publicLaunch';
 import './fantasy.css';
+import './ascension.css';
 
 function TopUpPrelaunchNotice() {
   const { t } = useLanguage();
