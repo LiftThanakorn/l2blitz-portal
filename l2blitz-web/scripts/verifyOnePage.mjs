@@ -1,24 +1,26 @@
 import { Browser } from '../.agents/skills/design-taste-frontend/scripts/lib/cdp.mjs';
 import { mkdirSync } from 'node:fs';
-const out = '.taste-skill/inspect/one-page';
+const out='.taste-skill/inspect/one-page-v2';
 mkdirSync(out,{recursive:true});
 const browser=await Browser.launch();
+function check(ok,message){if(!ok)throw Error(message);}
 try {
- for (const [width,height] of [[1440,900],[390,844]]) {
+ for(const [width,height] of [[1440,900],[390,844]]){
   const page=await browser.newPage({width,height,dsf:1});
-  await page.goto('http://127.0.0.1:4188/',{timeoutMs:20000,settleMs:1200});
-  const result=await page.eval(`({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,sections:['home','info','farmzones','raidboss','events','rankings','olympiad','downloads'].every(id=>!!document.getElementById(id)),hero:document.querySelector('.portal-hero-art')?.naturalWidth,heading:document.querySelector('h1')?.innerText,topupHidden:!document.getElementById('topup')})`);
+  const go=path=>page.goto('http://127.0.0.1:4188'+path,{timeoutMs:20000,settleMs:1000});
+  await go('/');
+  const home=await page.eval(`({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,sections:['home','info','farmzones','raidboss','events','downloads'].every(id=>!!document.getElementById(id)),hero:document.querySelector('.portal-hero-art')?.naturalWidth,split:!document.getElementById('rankings')&&!document.getElementById('olympiad'),links:document.querySelectorAll('.battle-gateway a').length})`);
+  console.log('HOME',JSON.stringify(home));
+  check(home.sections&&home.hero&&home.split&&home.links===2&&home.scrollWidth<=width+2,'Home layout');
   await page.screenshot({path:out+'/home-'+width+'.jpg',quality:86});
-  console.log(JSON.stringify(result));
-  if(!result.sections||!result.hero||result.scrollWidth>width+2||!result.topupHidden)process.exitCode=1;
-  await page.goto('http://127.0.0.1:4188/rankings?tab=clans',{timeoutMs:20000,settleMs:1500});
-  const route=await page.eval(`({path:location.pathname,hash:location.hash,tab:new URLSearchParams(location.search).get('tab'),selected:document.querySelector('#rankings [role="tab"][aria-selected="true"]')?.innerText})`);
-  console.log(JSON.stringify(route));
-  if(route.path!=='/'||route.hash!=='#rankings'||route.tab!=='clans'||!route.selected)process.exitCode=1;
+  await go('/rankings?tab=clans');
+  const rank=await page.eval(`({path:location.pathname,tab:new URLSearchParams(location.search).get('tab'),selected:document.querySelector('#rankings [role="tab"][aria-selected="true"]')?.innerText,split:!document.getElementById('home')})`);
+  console.log('RANK',JSON.stringify(rank));check(rank.path==='/rankings'&&rank.tab==='clans'&&rank.selected&&rank.split,'Ranking route');
   await page.eval(`document.querySelector('#rankings [role="tab"]').click()`);
-  const tabs=await page.eval(`({hash:location.hash,tab:new URLSearchParams(location.search).get('tab')})`);
-  console.log(JSON.stringify(tabs));
-  if(tabs.hash!=='#rankings'||tabs.tab!=='pvp')process.exitCode=1;
+  const tab=await page.eval(`new URLSearchParams(location.search).get('tab')`);check(tab==='pvp','Ranking tab');
+  await go('/?view=heroes#olympiad');
+  const oly=await page.eval(`({path:location.pathname,view:new URLSearchParams(location.search).get('view'),split:!document.getElementById('home')&&!!document.getElementById('olympiad')})`);
+  console.log('OLY',JSON.stringify(oly));check(oly.path==='/olympiad'&&oly.view==='heroes'&&oly.split,'Olympiad legacy route');
   await page.close();
  }
 }finally{await browser.close();}

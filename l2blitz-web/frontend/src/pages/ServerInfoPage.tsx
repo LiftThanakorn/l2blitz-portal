@@ -158,7 +158,7 @@ export function ServerInfoPage() {
         <div className="flex flex-wrap gap-3 mt-6">
           <Link to="/#farmzones" className="btn-primary">{t('พื้นที่ฟาร์ม', 'Farm Zones')}</Link>
           <Link to="/#events" className="btn-surface">{t('กิจกรรม', 'Events')}</Link>
-          <Link to="/#olympiad" className="btn-surface">{t('โอลิมเพียด', 'Olympiad')}</Link>
+          <Link to="/olympiad" className="btn-surface">{t('โอลิมเพียด', 'Olympiad')}</Link>
           <Link to="/#raidboss" className="btn-surface">{t('บอส', 'Bosses')}</Link>
         </div>
       </section>

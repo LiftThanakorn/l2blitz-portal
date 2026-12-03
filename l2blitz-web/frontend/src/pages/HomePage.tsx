@@ -9,10 +9,10 @@ interface ServerStats { playersOnline: number | null; totalCharacters: number | 
 interface RatesData { rates: { key: string; value: string; verified: boolean }[] }
 
 const DESTINATIONS = [
-  { to: '/#farmzones', th: 'พื้นที่ฟาร์ม', en: 'Farm Zones', descTh: 'FARMZONE 1 / FARMZONE 2 · Chimera', descEn: 'FARMZONE 1 / FARMZONE 2 · Chimera' },
-  { to: '/#raidboss', th: 'Daily Epic Boss', en: 'Daily Epic Boss', descTh: 'Queen Ant · Baium · Zaken · 20:00', descEn: 'Queen Ant · Baium · Zaken · 20:00' },
-  { to: '/#events', th: 'กิจกรรม PvP', en: 'PvP Events', descTh: 'TvT ทุก 2 ชั่วโมง · เริ่มได้ตั้งแต่ 2v2', descEn: 'TvT every two hours · from 2v2' },
-  { to: '/#olympiad', th: 'แกรนด์โอลิมเพียด', en: 'Grand Olympiad', descTh: 'แข่งทุกสุดสัปดาห์ · อันดับ 1–3', descEn: 'Weekly competition · Top 3 by class' },
+  { image: 'farm-zone.webp', index: '01', to: '/#farmzones', th: 'พื้นที่ฟาร์ม', en: 'Farm Zones', descTh: 'FARMZONE 1 / FARMZONE 2 · Chimera', descEn: 'FARMZONE 1 / FARMZONE 2 · Chimera' },
+  { image: 'raid-bosses.webp', index: '02', to: '/#raidboss', th: 'Daily Epic Boss', en: 'Daily Epic Boss', descTh: 'Queen Ant · Baium · Zaken · 20:00', descEn: 'Queen Ant · Baium · Zaken · 20:00' },
+  { image: 'events-tvt.webp', index: '03', to: '/#events', th: 'กิจกรรม PvP', en: 'PvP Events', descTh: 'TvT ทุก 2 ชั่วโมง · เริ่มได้ตั้งแต่ 2v2', descEn: 'TvT every two hours · from 2v2' },
+  { image: 'olympiad-duel.webp', index: '04', to: '/olympiad', th: 'แกรนด์โอลิมเพียด', en: 'Grand Olympiad', descTh: 'แข่งทุกสุดสัปดาห์ · อันดับ 1–3', descEn: 'Weekly competition · Top 3 by class' },
 ];
 
 // The opening time is fixed to Thailand (UTC+7) for visitors in every time zone.
@@ -140,21 +140,32 @@ export function HomePage() {
   const count = (value: number | null | undefined) => value == null ? '—' : value.toLocaleString();
 
   return (
-    <div className="pb-20">
+    <div className="portal-home pb-12">
       <section className="portal-hero">
         <img src="/assets/images/hero-pvp.webp" width={1920} height={1080} fetchPriority="high" alt="" className="portal-hero-art" />
         <div className="portal-hero-content">
           <p className="hero-kicker">LINEAGE II · HIGH FIVE</p>
-          <h1 className="portal-hero-title">L2BLITZ<span>PVP</span></h1>
+          <div className="hero-crest" aria-hidden="true"><span>Ⅱ</span></div><h1 className="portal-hero-title">L2BLITZ<span>PVP</span></h1>
           <p className="hero-copy">{t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม ต่อสู้ และชิงความเป็นหนึ่งใน High Five', 'High Five Instant PvP built around farming, combat and competition.')}</p>
           <div className="portal-hero-buttons">
             <Link to="/#downloads" className="btn-primary">{t('ดาวน์โหลด / ติดตั้ง', 'Download / Install')}</Link>
             <Link to="/#info" className="btn-ink">{t('ข้อมูลเซิร์ฟเวอร์', 'Server Information')}</Link>
           </div>
-          <p className="portal-status">{t('สถานะเซิร์ฟเวอร์', 'Server status')}: <strong>{statusLabel}</strong></p>
+          <p className="portal-status" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status : "unknown"}>{t('สถานะเซิร์ฟเวอร์', 'Server status')}: <strong>{statusLabel}</strong></p>
         </div>
       </section>
 
+      <div className="realm-strip">
+        <div><span>CHRONICLE</span><strong>HIGH FIVE</strong></div>
+        <div><span>EXP / SP</span><strong>{exp}</strong></div>
+        <div><span>{t('ออนไลน์','ONLINE')}</span><strong>{count(stats?.playersOnline)}</strong></div>
+        <div><span>RAID DROP</span><strong>{raid}</strong></div>
+        <a href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer">DISCORD <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="battle-gateway editorial-frame">
+        <Link to="/rankings" className="battle-link battle-rank"><span>01 / HALL OF FAME</span><h2>{t('อันดับผู้เล่น','Rankings')}</h2><p>{t('PvP · PK · แคลน','PvP · PK · Clans')}</p><b>{t('ดูอันดับทั้งหมด','View rankings')} →</b></Link>
+        <Link to="/olympiad" className="battle-link battle-oly"><span>02 / GRAND OLYMPIAD</span><h2>{t('โอลิมเพียด','Olympiad')}</h2><p>{t('การแข่งขัน · ฮีโร่','Competition · Heroes')}</p><b>{t('เข้าสู่โอลิมเพียด','Enter Olympiad')} →</b></Link>
+      </div>
       <LaunchCountdown />
 
       <section className="editorial-frame mt-20">
@@ -186,11 +197,11 @@ export function HomePage() {
             <p className="body-copy text-[#77736C] mt-2">{t('ข้อมูลพื้นที่ฟาร์ม บอส กิจกรรม และอันดับผู้เล่นของเซิร์ฟเวอร์', 'Farm zones, bosses, events and player rankings.')}</p>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="realm-destinations">
           {DESTINATIONS.map((item) => (
-            <Link to={item.to} key={item.to} className="surface-stone p-7 sm:p-9 no-underline group">
+            <Link to={item.to} key={item.to} className="realm-destination no-underline group"><img src={"/assets/images/"+item.image} loading="lazy" alt="" /><div className="realm-destination-copy"><span className="realm-index">{item.index} / {item.en.toUpperCase()}</span>
               <h3 className="text-[22px] font-semibold text-[#1A1917] m-0 group-hover:text-[#E97540]">{t(item.th, item.en)}</h3>
-              <p className="body-copy text-[#77736C] mt-3 mb-0">{t(item.descTh, item.descEn)}</p>
+              <p className="body-copy text-[#77736C] mt-3 mb-0">{t(item.descTh, item.descEn)}</p><span className="realm-more">{t("สำรวจ","Explore")} →</span></div>
             </Link>
           ))}
         </div>

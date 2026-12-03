@@ -142,10 +142,10 @@ export function RankingsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
-          <Link to="/#olympiad" className="btn-primary text-[15px] py-2.5 px-5">
+          <Link to="/olympiad" className="btn-primary text-[15px] py-2.5 px-5">
             {t('อันดับโอลิมเพียด →', 'Olympiad Rankings →')}
           </Link>
-          <Link to="/?view=heroes#olympiad" className="btn-surface text-[15px] py-2.5 px-5">
+          <Link to="/olympiad?view=heroes" className="btn-surface text-[15px] py-2.5 px-5">
             {t('ทำเนียบฮีโร่ →', 'Olympiad Heroes →')}
           </Link>
         </div>

@@ -19,12 +19,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     setOpen(false);
-    if (location.pathname !== '/') return;
+    if (location.pathname !== '/') { window.scrollTo({top:0,behavior:'instant'}); return; }
     const id = location.hash.slice(1); if (!id) return;
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView?.({block: 'start'}));
     return () => cancelAnimationFrame(frame);
   }, [location.pathname, location.hash]);
   const anchor = (id: string) => {
+    if (id === 'rankings' || id === 'olympiad') return { pathname: '/'+id, search: '', hash: '' };
     const current = new URLSearchParams(location.search);
     const safe = new URLSearchParams();
     for (const key of ['tab', 'view']) if (current.has(key)) safe.set(key, current.get(key)!);
@@ -41,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </Link>
           <button className="portal-menu-toggle" type="button" aria-expanded={open} aria-controls="portal-navigation" onClick={() => setOpen(!open)}>{open ? t('ปิด', 'Close') : t('เมนู', 'Menu')}</button>
           <nav id="portal-navigation" className={open ? 'portal-navigation open' : 'portal-navigation'} aria-label={t('เมนูหลัก', 'Main navigation')}>
-            {portalSections.map(s => <Link key={s.id} to={anchor(s.id)} onClick={() => setOpen(false)}>{t(s.th,s.en)}</Link>)}
+            {portalSections.map(s => <Link key={s.id} to={anchor(s.id)} aria-current={location.pathname === "/"+s.id ? "page" : undefined} onClick={() => setOpen(false)}>{t(s.th,s.en)}</Link>)}
             <Link to={anchor('downloads')} className="portal-mobile-download">{t('ดาวน์โหลด', 'Download')}</Link>
           </nav>
           <div className="portal-actions">

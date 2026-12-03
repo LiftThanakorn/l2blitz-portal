@@ -93,3 +93,61 @@
 .portal-payment .portal-section-marker{color:#79582c}
 .portal-payment .portal-section-marker i{background:linear-gradient(90deg,#b29165,transparent)}
 .fantasy-portal .portal-payment .btn-primary{color:#18130d}
+/* Chronicle II — cinematic realm, engraved metal and illustrated gateways */
+.fantasy-portal {--border:#493e36;--accent:#e5bb76;background:radial-gradient(ellipse at 50% 12%,#27212a 0,transparent 42rem),#0c0e13}
+.portal-header {background:linear-gradient(180deg,#17171e,#0c0e13f7);box-shadow:0 4px 25px #0008}
+.portal-navigation a[aria-current="page"] {color:#f5d49b;border-bottom:1px solid #d9b578}
+.portal-hero {min-height:clamp(620px,82vh,900px);isolation:isolate;border-bottom:2px solid #997543}
+.portal-hero-art {object-position:center 38%;filter:saturate(.88) contrast(1.08)}
+.portal-hero::after {background:linear-gradient(90deg,#080a10ed 0%,#0a0c145e 48%,#090b1212 76%),linear-gradient(0deg,#0c0e13 0%,transparent 32%,transparent 80%,#0c0e1366)}
+.portal-hero-content {padding-top:70px;padding-bottom:100px}
+.hero-crest {width:64px;height:64px;display:grid;place-items:center;transform:rotate(45deg);border:1px solid #dab47b;background:#18171dd9;box-shadow:0 0 0 5px #ad885332,0 0 32px #e5bb7640;margin:24px 0 28px 13px}
+.hero-crest span {transform:rotate(-45deg);font:700 40px Georgia,serif;color:#f4d9a1}
+.fantasy-portal .portal-hero-title {font-size:clamp(60px,10vw,148px);line-height:.82;background:linear-gradient(#fff4d6 0%,#d8b479 55%,#9a6836 100%);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 4px 12px #000c);margin:26px 0 32px}
+.portal-hero-title span {font-size:.34em;letter-spacing:.46em;margin-top:22px}
+.portal-hero-buttons .btn-primary,.portal-hero-buttons .btn-ink {min-height:52px;padding:14px 26px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.portal-status[data-state="online"]::before {background:#8bdab4;box-shadow:0 0 12px #8bdab4}
+.portal-status[data-state="offline"]::before {background:#d58178;box-shadow:none}
+.realm-strip {position:relative;z-index:2;max-width:1160px;width:calc(100% - 48px);margin:-40px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #9c7646;box-shadow:0 12px 40px #0009;background:linear-gradient(120deg,#24222a,#11141b);padding:16px 0}
+.realm-strip>div,.realm-strip>a {padding:8px 20px;border-right:1px solid #5b4b3a;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.realm-strip>a {border-right:0;color:#efd6a2;font-size:13px;letter-spacing:.12em;text-decoration:none}
+.realm-strip span {font-size:10px;letter-spacing:.16em;color:#c4b29a}
+.realm-strip strong {font:700 clamp(17px,2.4vw,26px) Georgia,serif;color:#f3deba;margin-top:6px;overflow-wrap:anywhere}
+.battle-gateway {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.battle-link {min-height:245px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:#f7e6c7;text-decoration:none;border:1px solid #86633b;overflow:hidden;background-position:center;background-size:cover;box-shadow:inset 0 0 0 5px #10101766}
+.battle-rank {background-image:linear-gradient(90deg,#0c0c15eb,#0c0c1540),url('/assets/images/hero-pvp.webp')}
+.battle-oly {background-image:linear-gradient(90deg,#0c0c15eb,#0c0c1540),url('/assets/images/olympiad-duel.webp')}
+.battle-link::after,.realm-destination::after {content:"";position:absolute;inset:8px;border:1px solid #d9b57844;pointer-events:none}
+.battle-link:hover,.realm-destination:hover {border-color:#f0ce91;box-shadow:0 0 25px #d9b57822}
+.battle-link>span,.realm-index {font:600 10px system-ui,sans-serif;letter-spacing:.22em;color:#e6c58b}
+.battle-link h2 {font-family:var(--font-display);font-size:clamp(25px,3vw,40px);margin:12px 0 4px;color:#fff1d5}
+.battle-link p {margin:0 0 14px;color:#ded2bd}
+.battle-link b,.realm-more {font-size:13px;color:#f0c985}
+.realm-destinations {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.realm-destination {grid-column:span 4;min-height:270px;position:relative;isolation:isolate;border:1px solid #70583e;overflow:hidden;display:flex;align-items:flex-end;background:#191a22}
+.realm-destination:first-child {grid-column:span 8}
+.realm-destination:last-child {grid-column:span 8}
+.realm-destination>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.realm-destination:hover>img {transform:scale(1.035)}
+.realm-destination::before {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a10f5 0%,#090a10a0 45%,transparent);z-index:-1}
+.realm-destination-copy {padding:26px;width:100%}
+.realm-destination-copy h3 {font-family:var(--font-display);font-size:clamp(23px,3vw,34px);margin-top:9px}
+.realm-destination-copy p {margin:5px 0 12px}
+.portal-section:not(.portal-payment) {background:radial-gradient(ellipse at 50% 0%,#28232b 0%,transparent 350px);border-top:1px solid #5e4932}
+.portal-section-marker {letter-spacing:.3em;color:#e4bf82}
+.portal-section-marker::before {content:"";width:8px;height:8px;transform:rotate(45deg);border:1px solid #d9b578}
+.arena-page {min-height:75vh;padding-top:64px;padding-bottom:45px}
+.arena-page .editorial-frame {padding-top:24px}
+.fantasy-portal .arena-page .surface-white,.fantasy-portal .arena-page .surface-stone {background:#171a22;border:1px solid #564734}
+@media(max-width:760px){
+ .portal-hero {min-height:630px}
+ .portal-hero::after {background:linear-gradient(0deg,#0c0e13 0%,#0a0c13c9 55%,#090b1220 100%)}
+ .portal-hero-content {padding:35px 24px 86px}
+ .realm-strip {grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 32px);margin-top:-40px}
+ .realm-strip>div,.realm-strip>a {padding:10px 15px;border-bottom:1px solid #493d32}
+ .realm-strip>a {grid-column:1/-1;border-bottom:0}
+ .battle-gateway {grid-template-columns:1fr}
+ .battle-link {min-height:200px;padding:24px}
+ .realm-destinations {grid-template-columns:1fr}
+ .realm-destination,.realm-destination:first-child,.realm-destination:last-child {grid-column:1;min-height:230px}
+}
