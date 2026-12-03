@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { PUBLIC_TOPUP_ENABLED } from '../publicLaunch';
+import { LEGACY_TOPUP_URL } from '../config/legacyTopup';
 
 export const portalSections = [
   { id: 'home', th: 'หน้าแรก', en: 'Home' },
@@ -11,7 +11,7 @@ export const portalSections = [
   { id: 'events', th: 'กิจกรรม', en: 'Events' },
   { id: 'rankings', th: 'อันดับผู้เล่น', en: 'Rankings' },
   { id: 'olympiad', th: 'โอลิมเพียด', en: 'Olympiad' },
-  ...(PUBLIC_TOPUP_ENABLED ? [{ id: 'topup', th: 'เติมเงิน', en: 'Top Up' }] : []),
+  { id: 'topup', th: 'เติมเงิน', en: 'Top Up' },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -45,7 +45,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </Link>
           <button className="portal-menu-toggle" type="button" aria-expanded={open} aria-controls="portal-navigation" onClick={() => setOpen(!open)}>{open ? t('ปิด', 'Close') : t('เมนู', 'Menu')}</button>
           <nav id="portal-navigation" className={open ? 'portal-navigation open' : 'portal-navigation'} aria-label={t('เมนูหลัก', 'Main navigation')}>
-            {portalSections.map(s => <Link key={s.id} to={anchor(s.id)} aria-current={(s.id === 'home' ? location.pathname === '/' && location.hash !== '#downloads' : location.pathname === '/'+s.id) ? 'page' : undefined} onClick={() => { setOpen(false); if (s.id === 'home') window.scrollTo({top:0,behavior:'instant'}); }}>{t(s.th,s.en)}</Link>)}
+            {portalSections.map(s => s.id === 'topup' ? <a key={s.id} href={LEGACY_TOPUP_URL} onClick={() => setOpen(false)}>{t(s.th,s.en)}</a> : <Link key={s.id} to={anchor(s.id)} aria-current={(s.id === 'home' ? location.pathname === '/' && location.hash !== '#downloads' : location.pathname === '/'+s.id) ? 'page' : undefined} onClick={() => { setOpen(false); if (s.id === 'home') window.scrollTo({top:0,behavior:'instant'}); }}>{t(s.th,s.en)}</Link>)}
             <Link to={anchor('downloads')} className="portal-mobile-download">{t('ดาวน์โหลด', 'Download')}</Link>
           </nav>
           <div className="portal-actions">

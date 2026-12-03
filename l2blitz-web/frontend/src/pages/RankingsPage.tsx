@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { fetchApi } from '../lib/api';
-import { PUBLIC_CHARACTER_DATA_ENABLED } from '../publicLaunch';
+import { PUBLIC_RANKINGS_ENABLED } from '../publicLaunch';
 
 interface PvpPkRow {
   rank: number;
@@ -51,7 +51,7 @@ export function RankingsPage() {
   const limit = 10;
 
   useEffect(() => {
-    if (!PUBLIC_CHARACTER_DATA_ENABLED) {
+    if (!PUBLIC_RANKINGS_ENABLED) {
       setPvpRows([]);
       setClanRows([]);
       setTotal(0);
@@ -219,7 +219,7 @@ export function RankingsPage() {
           <span>
             {t('ข้อมูลอันดับ:', 'Standings:')}{' '}
             <strong className="text-[color:var(--foreground)]">
-              {!PUBLIC_CHARACTER_DATA_ENABLED
+              {!PUBLIC_RANKINGS_ENABLED
                 ? t('รอเปิดเซิร์ฟเวอร์จริง', 'Pending official launch')
                 : sourceMode === 'live_mysql'
                 ? t('อัปเดตแล้ว', 'Updated')
@@ -236,7 +236,7 @@ export function RankingsPage() {
         </div>
 
         {/* Keep tabs and table structure visible during Close Beta, without real player rows. */}
-        {!PUBLIC_CHARACTER_DATA_ENABLED ? (
+        {!PUBLIC_RANKINGS_ENABLED ? (
           <div className="overflow-x-auto">
             <table className="data-table">
               <thead>

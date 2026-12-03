@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { fetchApi } from '../lib/api';
-import { PUBLIC_CHARACTER_DATA_ENABLED, PUBLIC_LAUNCH_CONFIRMED } from '../publicLaunch';
+import { PUBLIC_LAUNCH_CONFIRMED } from '../publicLaunch';
 
 interface ServerStatus { status: 'online' | 'offline' | 'unknown' }
 interface ServerStats { playersOnline: number | null; totalCharacters: number | null }
@@ -17,6 +17,7 @@ const DESTINATIONS = [
 
 export function HomePage() {
   const { t } = useLanguage();
+  const [heroFallback, setHeroFallback] = useState(false);
   const [status, setStatus] = useState<ServerStatus | null>(null);
   const [stats, setStats] = useState<ServerStats | null>(null);
   const [rates, setRates] = useState<RatesData['rates']>([]);
@@ -26,7 +27,7 @@ export function HomePage() {
     const refresh = () => {
       void Promise.all([
         fetchApi<ServerStatus>('/api/server/status'),
-        PUBLIC_CHARACTER_DATA_ENABLED ? fetchApi<ServerStats>('/api/server/stats') : Promise.resolve({ data: null }),
+        PUBLIC_LAUNCH_CONFIRMED ? fetchApi<ServerStats>('/api/server/stats') : Promise.resolve({ data: null }),
         fetchApi<RatesData>('/api/server/rates'),
       ]).then(([s, p, r]) => {
         if (!active) return;
@@ -56,7 +57,7 @@ export function HomePage() {
       <section className="legacy-hero" aria-labelledby="legacy-title">
         <div className="legacy-halo" aria-hidden="true"/>
         <h1 id="legacy-title" className="legacy-wordmark">L2BLITZ</h1>
-        <img src="/assets/images/legacy-character.webp" className="legacy-character portal-hero-art" alt={t('คาแร็กเตอร์ปีกขาวของ L2Blitz','L2Blitz winged heroine')} width={1000} height={1111} fetchPriority="high"/>
+        <img src={heroFallback ? "/assets/images/legacy-character.webp" : "/assets/images/l2blitz-kamael-hero.webp"} onError={() => setHeroFallback(true)} className={heroFallback ? "legacy-character portal-hero-art" : "legacy-character portal-hero-art kamael-idle"} alt={t('คาแร็กเตอร์ปีกขาวของ L2Blitz','L2Blitz winged heroine')} width={900} height={1200} fetchPriority="high"/>
         <div className="legacy-fade" aria-hidden="true"/>
         <div className="legacy-hero-copy">
           <p className="legacy-hero-tag">LINEAGE II · HIGH FIVE PVP</p>
@@ -74,7 +75,7 @@ export function HomePage() {
           {DESTINATIONS.filter(d=>d.to !== '/olympiad').map(item=><Link className="legacy-feature-card" to={item.to} key={item.to}><img src={'/assets/images/'+item.image} alt="" loading="lazy"/><div><small>{item.en}</small><h3>{t(item.th,item.en)}</h3><p>{t(item.descTh,item.descEn)}</p><span>{t('ดูรายละเอียด','Read more')} ↗</span></div></Link>)}
           <Link className="legacy-feature-card" to="/rankings"><img src="/assets/images/hero-pvp.webp" alt="" loading="lazy"/><div><small>Hall of Fame</small><h3>{t('อันดับผู้เล่น','Rankings')}</h3><p>PvP / PK / Clans</p><span>{t('ดูอันดับ','View rankings')} ↗</span></div></Link>
           <Link className="legacy-feature-card" to="/olympiad"><img src="/assets/images/olympiad-duel.webp" alt="" loading="lazy"/><div><small>Grand Olympiad</small><h3>{t('โอลิมเพียด','Olympiad')}</h3><p>{t('การแข่งขันและทำเนียบฮีโร่','Competition and Heroes')}</p><span>{t('ดูรายละเอียด','Read more')} ↗</span></div></Link>
-          <a className="legacy-feature-card legacy-community" href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer"><div><small>Community</small><h3>{t('ร่วมเป็นส่วนหนึ่งของ L2Blitz','Join our community')}</h3><p>{t('พบเพื่อนผู้เล่นและติดตามข่าวสาร','Meet players and follow our news')}</p><span>Discord ↗</span></div></a>
+          <a className="legacy-feature-card legacy-community" href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer"><span className="legacy-discord-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515c-.211.38-.458.89-.628 1.297a18.27 18.27 0 0 0-5.422 0c-.17-.407-.422-.917-.635-1.297a19.736 19.736 0 0 0-4.889 1.519C.766 9.045-.08 13.601.343 18.091a19.9 19.9 0 0 0 5.993 3.04c.483-.652.913-1.348 1.284-2.081a12.99 12.99 0 0 1-2.022-.965c.17-.125.336-.255.497-.39 3.898 1.824 8.13 1.824 11.982 0 .163.135.329.265.497.39-.64.38-1.317.704-2.025.967.37.731.799 1.429 1.284 2.081a19.84 19.84 0 0 0 5.997-3.04c.497-5.207-.849-9.72-3.513-13.724ZM8.02 15.331c-1.184 0-2.156-1.083-2.156-2.413s.951-2.415 2.156-2.415c1.214 0 2.175 1.094 2.156 2.415 0 1.33-.951 2.413-2.156 2.413Zm7.96 0c-1.184 0-2.156-1.083-2.156-2.413s.951-2.415 2.156-2.415c1.214 0 2.175 1.094 2.156 2.415 0 1.33-.942 2.413-2.156 2.413Z"/></svg></span><div><small>Community</small><h3>{t('ร่วมเป็นส่วนหนึ่งของ L2Blitz','Join our community')}</h3><p>{t('พบเพื่อนผู้เล่นและติดตามข่าวสาร','Meet players and follow our news')}</p><span>Discord ↗</span></div></a>
         </div>
       </section>
     </div>

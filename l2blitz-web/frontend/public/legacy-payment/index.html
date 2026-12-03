@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th" class="js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F5F0" />
+    <meta
+      name="description"
+      content="L2BLITZ PVP — พอร์ทัลข้อมูลเกม Lineage II High Five (CT 2.6) Instant PvP ประเทศไทย ตรวจสอบสถานะเซิร์ฟเวอร์ อันดับโอลิมเพียด บอสใหญ่ และข้อมูลระบบเกม"
+    />
+    <title>L2BLITZ PVP — Lineage II High Five (CT 2.6) Instant PvP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/legacy-payment/index-DnVFsvm2.js"></script>
+    <link rel="stylesheet" crossorigin href="/legacy-payment/index-Dhf63QG3.css">
+      <script>
+      // Keep payments on the original origin, but use the new portal for other routes.
+      document.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+        const anchor = event.target.closest?.('a[href]');
+        if (!anchor || anchor.target || anchor.hasAttribute('download')) return;
+        const url = new URL(anchor.href, location.href);
+        if (url.origin !== location.origin || /^\/topup\/?$/.test(url.pathname)) return;
+        if (url.pathname === location.pathname) return;
+        event.preventDefault(); event.stopImmediatePropagation(); location.assign(url.href);
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

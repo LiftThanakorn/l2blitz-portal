@@ -10,19 +10,18 @@ import { RaidBossPage } from './pages/RaidBossPage';
 import { FarmZonesPage } from './pages/FarmZonesPage';
 import { EventsPage } from './pages/EventsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
-import { TopUpPage } from './pages/TopUpPage';
-import { PUBLIC_TOPUP_ENABLED } from './publicLaunch';
+import { LEGACY_TOPUP_URL } from './config/legacyTopup';
+
 import './portal-shell.css';
 import './legacy.css';
 
-function TopUpPrelaunchNotice() {
+function LegacyTopUp() {
   const { t } = useLanguage();
-  return <div className="editorial-frame py-20" role="status">
-    <h2 className="section-heading">{t('ระบบเติมเงินยังไม่เปิดให้บริการ', 'Top-ups are not yet available')}</h2>
-    <p className="body-copy mt-6">{t('โปรดติดตามประกาศอย่างเป็นทางการ', 'Please follow official announcements.')}</p>
-  </div>;
+  React.useEffect(() => {
+    window.location.replace(LEGACY_TOPUP_URL + window.location.search + window.location.hash);
+  }, []);
+  return <div className="editorial-frame py-20"><h2 className="section-heading">{t('เติมเงิน Blitz Coin', 'Top Up Blitz Coin')}</h2><p className="body-copy mt-6">{t('ใช้ระบบเติมเงินเดิม', 'Continue to the existing payment service.')}</p>{<a className="btn-primary" href={LEGACY_TOPUP_URL}>{t('เปิดหน้าเติมเงินเดิม','Open existing top-up page')}</a>}</div>;
 }
-
 const detailPages = [
   ['info', ServerInfoPage],
   ['farmzones', FarmZonesPage],
@@ -60,7 +59,7 @@ export function AppRoutes() {
     <Route path="/" element={<PortalEntry />} />
     {detailPages.map(([id, Component]) => <Route key={id} path={'/'+id} element={<section className="portal-section arena-page" id={id}><Component /></section>} />)}
     <Route path="/downloads" element={<LegacyRoute id="downloads" />} />
-    <Route path="/topup" element={PUBLIC_TOPUP_ENABLED ? <section id="topup" className="portal-section portal-payment arena-page"><TopUpPage /></section> : <TopUpPrelaunchNotice />} />
+    <Route path="/topup" element={<LegacyTopUp />} />
   </Routes></Layout>;
 }
 
