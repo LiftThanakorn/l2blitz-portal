@@ -84,15 +84,7 @@
 .legacy-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.legacy-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.legacy-stats>div:nth-child(2){border-right:1px solid #e2d9d6}.legacy-stats strong{font-size:20px}}
 
-/* A breathing live-status pill: animate the complete badge only while online. */
-.legacy-hero-server .legacy-metric-value{position:relative;isolation:isolate;border-radius:999px;padding:7px 18px;min-height:42px;border:1px solid transparent;gap:10px}
-.legacy-hero-server[data-state="online"] .legacy-metric-value{color:#fff;background:linear-gradient(115deg,#176c50,#249467);border-color:#45a77c;box-shadow:0 4px 16px #176c5033;animation:legacy-online-breathe 2.8s ease-in-out infinite}
-.legacy-hero-server[data-state="online"] .legacy-metric-value::before{content:"";position:absolute;z-index:-1;inset:-2px;border:2px solid #28966c;border-radius:inherit;animation:legacy-online-ring 2.8s ease-out infinite;pointer-events:none}
-.legacy-hero-server[data-state="online"] .legacy-live-dot{background:#b7ffcf;box-shadow:0 0 8px #b7ffcf;animation:legacy-online-dot 2.8s ease-in-out infinite}
-.legacy-hero-server[data-state="offline"] .legacy-metric-value{background:#fae5e7;border-color:#d6a0a8}
-.legacy-hero-server[data-state="unknown"] .legacy-metric-value{background:#f6ecd9;border-color:#d6c19b}
-@keyframes legacy-online-breathe{0%,100%{transform:scale(1);box-shadow:0 4px 13px #176c5030}50%{transform:scale(1.045);box-shadow:0 4px 26px #218f6666}}
-@keyframes legacy-online-ring{0%{transform:scale(1);opacity:.6}72%,100%{transform:scale(1.19,1.3);opacity:0}}
-@keyframes legacy-online-dot{0%,100%{opacity:1}50%{opacity:.65}}
-@media(max-width:1100px){.legacy-hero-server .legacy-metric-value{padding:5px 13px;min-height:34px}.legacy-hero-server .legacy-metric-value::before{inset:-1px}}
-@media(prefers-reduced-motion:reduce){.legacy-hero-server[data-state="online"] .legacy-metric-value,.legacy-hero-server[data-state="online"] .legacy-metric-value::before,.legacy-hero-server[data-state="online"] .legacy-live-dot{animation:none;transform:none}.legacy-hero-server[data-state="online"] .legacy-metric-value::before{display:none}}
+/* Only the live indicator animates; the status text stays still. */
+.legacy-hero-server[data-state="online"] .legacy-live-dot{background:#23815d;animation:legacy-indicator-soft 2.2s ease-in-out infinite}
+@keyframes legacy-indicator-soft{0%,100%{opacity:1;box-shadow:0 0 0 2px #23815d26}50%{opacity:.72;box-shadow:0 0 0 5px #23815d10}}
+@media(prefers-reduced-motion:reduce){.legacy-hero-server[data-state="online"] .legacy-live-dot{animation:none}}
