@@ -59,16 +59,26 @@ export function HomePage() {
         <h1 id="legacy-title" className="legacy-wordmark">L2BLITZ</h1>
         <img src={heroFallback ? "/assets/images/legacy-character.webp" : "/assets/images/l2blitz-kamael-hero.webp"} onError={() => setHeroFallback(true)} className={heroFallback ? "legacy-character portal-hero-art" : "legacy-character portal-hero-art kamael-idle"} alt={t('คาแร็กเตอร์ปีกขาวของ L2Blitz','L2Blitz winged heroine')} width={900} height={1200} fetchPriority="high"/>
         <div className="legacy-fade" aria-hidden="true"/>
+                <div className="legacy-hero-telemetry" aria-label={t('สถานะเซิร์ฟเวอร์และผู้เล่น','Live server information')}>
+          <div className="legacy-hero-metric legacy-hero-server" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status ?? 'unknown' : 'unknown'}>
+            <span className="legacy-metric-label">{t('สถานะเซิร์ฟเวอร์','Server status')}</span>
+            <strong className="legacy-metric-value" role="status"><i className="legacy-live-dot" aria-hidden="true"/>{statusLabel}</strong>
+          </div>
+          <div className="legacy-hero-metric legacy-hero-players">
+            <span className="legacy-metric-label">{t('ผู้เล่นออนไลน์','Players online')}</span>
+            <strong className="legacy-metric-value" role="status">{count(stats?.playersOnline)} <small>{t('คน','players')}</small></strong>
+          </div>
+        </div>
         <div className="legacy-hero-copy">
           <p className="legacy-hero-tag">LINEAGE II · HIGH FIVE PVP</p>
           <h2>{t('ตำนานบทใหม่ เริ่มต้นที่คุณ','A NEW LEGEND BEGINS')}</h2>
           <div className="legacy-actions"><Link to="/info" className="legacy-secondary">{t('ข้อมูลเซิร์ฟเวอร์','Server Features')}</Link><Link to="/#downloads" className="legacy-primary">{t('เริ่มเล่นเกม','Play Now')} <span>↗</span></Link></div>
-          <p className="legacy-status" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status : 'unknown'}><i/>{statusLabel}</p>
+
         </div>
       </section>
       <section className="legacy-content">
         <div className="legacy-stats" aria-label={t('ข้อมูลเซิร์ฟเวอร์','Server information')}>
-          <div><small>EXP / SP</small><strong>{exp}</strong></div><div><small>{t('ออนไลน์','Online')}</small><strong>{count(stats?.playersOnline)}</strong></div><div><small>{t('ตัวละครทั้งหมด','Characters')}</small><strong>{count(stats?.totalCharacters)}</strong></div><div><small>RAID DROP</small><strong>{raid}</strong></div>
+          <div><small>EXP / SP</small><strong>{exp}</strong></div><div><small>{t('ตัวละครทั้งหมด','Characters')}</small><strong>{count(stats?.totalCharacters)}</strong></div><div><small>RAID DROP</small><strong>{raid}</strong></div>
         </div>
         <div className="legacy-section-head"><h2>{t('เล่นในแบบที่คุณชอบ','Play your way.')}</h2><p>{t('ค้นหาความท้าทายที่ใช่ และก้าวสู่การต่อสู้ใน High Five','Discover your next challenge in the world of High Five.')}</p></div>
         <div className="legacy-card-grid">

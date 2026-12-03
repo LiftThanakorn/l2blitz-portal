@@ -64,3 +64,22 @@
 }
 @media(max-width:760px){.legacy-hero .legacy-character.kamael-idle{height:83%;top:6%}}
 @media(prefers-reduced-motion:reduce){.legacy-hero .legacy-character.kamael-idle{animation:none!important;transform:translate3d(-43%,0,0)}}
+/* Hero live telemetry aligned beneath the outer letters of the wordmark. */
+.legacy-hero-telemetry{position:absolute;inset:0;z-index:4;pointer-events:none}
+.legacy-hero-metric{position:absolute;top:calc(14% + clamp(72px,18.4vw,310px)*.82 + 30px);width:max-content;max-width:22vw;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:13px 24px 16px;border-top:1px solid #a9707e55}
+.legacy-hero-server{left:26%}.legacy-hero-players{left:78%}
+.legacy-metric-label{font-size:clamp(12px,1.05vw,17px);font-weight:650;color:#76545f;letter-spacing:.035em}
+.legacy-metric-value{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(25px,2.6vw,44px);font-weight:800;line-height:1.15;color:#71374c;font-variant-numeric:tabular-nums}
+.legacy-metric-value small{font-size:clamp(12px,1vw,16px);font-weight:600;color:#76545f;align-self:end;margin-bottom:3px}
+.legacy-hero-server[data-state="online"] .legacy-metric-value{color:#176c50}
+.legacy-hero-server[data-state="offline"] .legacy-metric-value{color:#a03445}
+.legacy-hero-server[data-state="unknown"] .legacy-metric-value{color:#80613c}
+.legacy-live-dot{width:13px;height:13px;flex:none;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px #ac824520}
+.legacy-hero-server[data-state="online"] .legacy-live-dot{box-shadow:0 0 0 5px #23815d20;animation:legacy-live-pulse 2.8s ease-out infinite}
+@keyframes legacy-live-pulse{0%,100%{box-shadow:0 0 0 4px #23815d20}50%{box-shadow:0 0 0 8px #23815d08}}
+@media(max-width:1100px){.legacy-hero-copy{bottom:16%}.legacy-hero-telemetry{inset:auto 0 2.5%;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}.legacy-hero-metric{position:static;transform:none;width:auto;max-width:none;padding:10px 4px 2px;gap:4px}.legacy-metric-value{font-size:clamp(22px,4vw,32px)}.legacy-live-dot{width:10px;height:10px}.legacy-metric-label{font-size:12px}}
+@media(max-width:760px){.legacy-hero-copy{bottom:18%}.legacy-hero-telemetry{bottom:3%}.legacy-hero-metric{padding-top:8px}.legacy-metric-value small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.legacy-hero-server[data-state="online"] .legacy-live-dot{animation:none}}
+/* Keep the remaining server metrics without repeating the online count. */
+.legacy-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.legacy-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.legacy-stats>div:nth-child(2){border-right:1px solid #e2d9d6}.legacy-stats strong{font-size:20px}}
