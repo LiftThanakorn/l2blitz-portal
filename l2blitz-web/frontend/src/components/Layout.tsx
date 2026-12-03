@@ -58,7 +58,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="portal-footer">
         <div><strong>L2BLITZ PVP</strong><p>LINEAGE II · HIGH FIVE · GMT+7</p></div>
         <div className="portal-footer-links">
-          <a href="https://facebook.com/L2BlitzPVP" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://web.facebook.com/L2BlitzPVP/" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer">Discord</a>
           <Link to={anchor('home')} onClick={() => window.scrollTo({top:0,behavior:'instant'})}>{t('กลับด้านบน ↑','Back to top ↑')}</Link>
         </div>
