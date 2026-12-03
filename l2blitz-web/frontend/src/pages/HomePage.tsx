@@ -139,53 +139,36 @@ export function HomePage() {
       : t('ไม่ทราบสถานะ', 'Unknown');
   const count = (value: number | null | undefined) => value == null ? '—' : value.toLocaleString();
 
-  const [feature, setFeature] = useState(0);
-  const current = DESTINATIONS[feature];
-  const [heroSrc,setHeroSrc] = useState('/assets/images/ascension-hero.webp');
   return (
-    <div className="ascension-home">
-      <section className="ascension-stage" aria-labelledby="ascension-title">
-        <img className="portal-hero-art ascension-art" src={heroSrc} onError={()=>setHeroSrc('/assets/images/hero-pvp.webp')} alt="" fetchPriority="high"/>
-        <div className="ascension-stage-shade" aria-hidden="true"/>
-        <div className="ascension-sparks" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{'--n':i} as React.CSSProperties}/>)}</div>
-        <div className="ascension-stage-top"><span>LINEAGE II</span><span>HIGH FIVE / INSTANT PVP</span></div>
-        <h1 id="ascension-title" className="ascension-wordmark">L2BLITZ</h1>
-        <div className="ascension-stage-bottom">
-          <p className="ascension-slogan">{t('ทุกชัยชนะ เริ่มต้นที่นี่','YOUR LEGEND BEGINS HERE')}</p>
-          <div className="ascension-actions"><Link to="/#downloads" className="btn-primary">{t('เริ่มเล่นเกม','Play now')} <span>↗</span></Link><Link to="/#info" className="ascension-secondary">{t('สำรวจโลกของเกม','Discover the world')} ↓</Link></div>
-          <div className="ascension-status" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status : 'unknown'}><i/>{statusLabel}</div>
+    <div className="legacy-home">
+      <section className="legacy-hero" aria-labelledby="legacy-title">
+        <div className="legacy-halo" aria-hidden="true"/>
+        <h1 id="legacy-title" className="legacy-wordmark">L2BLITZ</h1>
+        <img src="/assets/images/legacy-character.webp" className="legacy-character portal-hero-art" alt={t('คาแร็กเตอร์ปีกขาวของ L2Blitz','L2Blitz winged heroine')} width={1000} height={1111} fetchPriority="high"/>
+        <div className="legacy-fade" aria-hidden="true"/>
+        <div className="legacy-hero-copy">
+          <p className="legacy-hero-tag">LINEAGE II · HIGH FIVE PVP</p>
+          <h2>{t('ตำนานบทใหม่ เริ่มต้นที่คุณ','A NEW LEGEND BEGINS')}</h2>
+          <div className="legacy-actions"><Link to="/#info" className="legacy-secondary">{t('ข้อมูลเซิร์ฟเวอร์','Server Features')}</Link><Link to="/#downloads" className="legacy-primary">{t('เริ่มเล่นเกม','Play Now')} <span>↗</span></Link></div>
+          <p className="legacy-status" data-state={PUBLIC_LAUNCH_CONFIRMED ? status?.status : 'unknown'}><i/>{statusLabel}</p>
         </div>
       </section>
-      <div className="ascension-ticker">
-        <span><small>CHRONICLE</small><b>High Five</b></span>
-        <span><small>EXP / SP</small><b>{exp}</b></span>
-        <span><small>{t('ออนไลน์','ONLINE')}</small><b>{count(stats?.playersOnline)}</b></span>
-        <span><small>{t('ตัวละครทั้งหมด','CHARACTERS')}</small><b>{count(stats?.totalCharacters)}</b></span>
-        <span><small>RAID DROP</small><b>{raid}</b></span>
-      </div>
-      <section className="ascension-intro">
-        <p className="ascension-eyebrow">01 / THE WORLD</p>
-        <h2>{t('กลับสู่โลกที่คุณหลงรัก','The world you remember.')}<br/><em>{t('เริ่มตำนานบทใหม่','A new legend to write.')}</em></h2>
-        <p>{t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม สะสมอุปกรณ์ และพิสูจน์ฝีมือใน High Five','A High Five Instant PvP realm built for farming, gearing up and proving your skill.')}</p>
-        <Link to="/#info" className="ascension-text-link">{t('ข้อมูลเซิร์ฟเวอร์','Explore server features')} ↗</Link>
-      </section>
-      <section className="ascension-explore" aria-label={t('สำรวจโลก','Explore the world')}>
-        <div className="ascension-explore-heading"><p className="ascension-eyebrow">02 / GAMEPLAY</p><h2>{t('เลือกเส้นทางของคุณ','Choose your path.')}</h2></div>
-        <div className="ascension-feature">
-          <div className="ascension-feature-image" key={current.image}><img src={'/assets/images/'+current.image} alt="" loading="lazy"/><div className="ascension-feature-copy"><small>{current.index} / {current.en}</small><h3>{t(current.th,current.en)}</h3><p>{t(current.descTh,current.descEn)}</p><Link to={current.to}>{t('ดูรายละเอียด','Explore')} ↗</Link></div></div>
-          <div className="ascension-feature-tabs" aria-label={t('เลือกประเภทกิจกรรม','Choose activity')}>{DESTINATIONS.map((item,i)=><button type="button" key={item.to} aria-pressed={i===feature} onClick={()=>setFeature(i)}><span>{item.index}</span><strong>{t(item.th,item.en)}</strong><span>{i===feature?'−':'+'}</span></button>)}</div>
+      <section className="legacy-content">
+        <div className="legacy-banner">
+          <div className="legacy-banner-copy"><p className="legacy-kicker">THE HIGH FIVE EXPERIENCE</p><h2>Lineage II High Five <span>Instant PvP</span></h2><p>{t('สัมผัสโลก High Five ในแบบ L2Blitz ฟาร์ม สะสมอุปกรณ์ และพิสูจน์ฝีมือในการต่อสู้','Experience High Five the L2Blitz way. Farm, gear up and prove your skill in battle.')}</p><Link to="/#downloads" className="legacy-primary">{t('เริ่มเล่นเกม','Start Playing')} ↗</Link></div>
+          <img src="/assets/images/hero-pvp.webp" alt="" loading="lazy"/>
         </div>
-      </section>
-      <section className="ascension-competition">
-        <div><p className="ascension-eyebrow">03 / COMPETITION</p><h2>{t('ให้ชื่อของคุณเป็นตำนาน','Make your name legendary.')}</h2><p>{t('ติดตามอันดับและการแข่งขันของเซิร์ฟเวอร์','Discover the realm’s rankings and competitions.')}</p></div>
-        <div className="battle-gateway ascension-competition-links">
-          <Link to="/rankings"><span>01</span><strong>{t('อันดับผู้เล่น','Rankings')}</strong><small>PvP / PK / Clans</small><b>↗</b></Link>
-          <Link to="/olympiad"><span>02</span><strong>{t('โอลิมเพียด','Olympiad')}</strong><small>Grand Olympiad / Heroes</small><b>↗</b></Link>
+        <div className="legacy-stats" aria-label={t('ข้อมูลเซิร์ฟเวอร์','Server information')}>
+          <div><small>EXP / SP</small><strong>{exp}</strong></div><div><small>{t('ออนไลน์','Online')}</small><strong>{count(stats?.playersOnline)}</strong></div><div><small>{t('ตัวละครทั้งหมด','Characters')}</small><strong>{count(stats?.totalCharacters)}</strong></div><div><small>RAID DROP</small><strong>{raid}</strong></div>
         </div>
-      </section>
-      <section className="ascension-start">
-        <img src="/assets/images/farm-zone.webp" alt="" loading="lazy"/>
-        <div><p className="ascension-eyebrow">04 / START PLAYING</p><h2>{t('พร้อมสำหรับการผจญภัย','Ready for your adventure?')}</h2><p>{t('เลือกอุปกรณ์ +6 รับ 10 ล้าน Adena และยาฟื้นฟู ก่อนออกฟาร์มผ่าน Alt+B','Claim +6 starter gear, 10M Adena and potions, then enter a farm zone through Alt+B.')}</p><Link to="/#downloads" className="btn-primary">{t('ดาวน์โหลดเกม','Download game')} ↗</Link></div>
+        <div className="legacy-section-head"><h2>{t('เล่นในแบบที่คุณชอบ','Play your way.')}</h2><p>{t('ค้นหาความท้าทายที่ใช่ และก้าวสู่การต่อสู้ใน High Five','Discover your next challenge in the world of High Five.')}</p></div>
+        <div className="legacy-card-grid">
+          {DESTINATIONS.filter(d=>d.to !== '/olympiad').map(item=><Link className="legacy-feature-card" to={item.to} key={item.to}><img src={'/assets/images/'+item.image} alt="" loading="lazy"/><div><small>{item.en}</small><h3>{t(item.th,item.en)}</h3><p>{t(item.descTh,item.descEn)}</p><span>{t('ดูรายละเอียด','Read more')} ↗</span></div></Link>)}
+          <Link className="legacy-feature-card" to="/rankings"><img src="/assets/images/hero-pvp.webp" alt="" loading="lazy"/><div><small>Hall of Fame</small><h3>{t('อันดับผู้เล่น','Rankings')}</h3><p>PvP / PK / Clans</p><span>{t('ดูอันดับ','View rankings')} ↗</span></div></Link>
+          <Link className="legacy-feature-card" to="/olympiad"><img src="/assets/images/olympiad-duel.webp" alt="" loading="lazy"/><div><small>Grand Olympiad</small><h3>{t('โอลิมเพียด','Olympiad')}</h3><p>{t('การแข่งขันและทำเนียบฮีโร่','Competition and Heroes')}</p><span>{t('ดูรายละเอียด','Read more')} ↗</span></div></Link>
+          <a className="legacy-feature-card legacy-community" href="https://discord.gg/F67Dq4Xqx" target="_blank" rel="noopener noreferrer"><div><small>Community</small><h3>{t('ร่วมเป็นส่วนหนึ่งของ L2Blitz','Join our community')}</h3><p>{t('พบเพื่อนผู้เล่นและติดตามข่าวสาร','Meet players and follow our news')}</p><span>Discord ↗</span></div></a>
+        </div>
+        <div className="legacy-gift"><img src="/assets/images/server-features.webp" alt="" loading="lazy"/><div><p className="legacy-kicker">STARTER PACK</p><h2>{t('ของขวัญสำหรับผู้เล่นใหม่','Your journey starts here')}</h2><p>{t('เลือกอุปกรณ์ +6 รับ 10 ล้าน Adena พร้อมยาฟื้นฟู ก่อนออกฟาร์มผ่าน Alt+B','Claim +6 starter gear, 10M Adena and potions, then enter a farm zone through Alt+B.')}</p><Link to="/#downloads" className="legacy-primary">{t('ดาวน์โหลดเกม','Download game')} ↗</Link></div></div>
       </section>
       <LaunchCountdown/>
     </div>

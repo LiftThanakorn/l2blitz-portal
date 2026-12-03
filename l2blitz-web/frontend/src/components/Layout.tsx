@@ -37,7 +37,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="portal-header">
         <div className="portal-nav-inner">
           <Link to={anchor('home')} className="portal-brand" aria-label="L2BLITZ Home">
-            <span className="portal-emblem" aria-hidden="true">Ⅱ</span>
+            <img className="legacy-brand-logo" src="/assets/images/l2blitz-brand.webp" width={53} height={53} alt="" />
             <span>L2BLITZ<small>LINEAGE II · HIGH FIVE</small></span>
           </Link>
           <button className="portal-menu-toggle" type="button" aria-expanded={open} aria-controls="portal-navigation" onClick={() => setOpen(!open)}>{open ? t('ปิด', 'Close') : t('เมนู', 'Menu')}</button>
