@@ -156,10 +156,10 @@ export function ServerInfoPage() {
       <section className="surface-ink p-8 sm:p-10">
         <h2 className="section-heading text-[#F7F5F0]">{t('ไปยังข้อมูลที่เกี่ยวข้อง', 'Explore L2Blitz')}</h2>
         <div className="flex flex-wrap gap-3 mt-6">
-          <Link to="/farmzones" className="btn-primary">{t('พื้นที่ฟาร์ม', 'Farm Zones')}</Link>
-          <Link to="/events" className="btn-surface">{t('กิจกรรม', 'Events')}</Link>
-          <Link to="/olympiad" className="btn-surface">{t('โอลิมเพียด', 'Olympiad')}</Link>
-          <Link to="/raidboss" className="btn-surface">{t('บอส', 'Bosses')}</Link>
+          <Link to="/#farmzones" className="btn-primary">{t('พื้นที่ฟาร์ม', 'Farm Zones')}</Link>
+          <Link to="/#events" className="btn-surface">{t('กิจกรรม', 'Events')}</Link>
+          <Link to="/#olympiad" className="btn-surface">{t('โอลิมเพียด', 'Olympiad')}</Link>
+          <Link to="/#raidboss" className="btn-surface">{t('บอส', 'Bosses')}</Link>
         </div>
       </section>
     </div>

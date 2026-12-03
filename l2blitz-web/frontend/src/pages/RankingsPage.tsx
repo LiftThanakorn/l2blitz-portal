@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { fetchApi } from '../lib/api';
 import { PUBLIC_CHARACTER_DATA_ENABLED } from '../publicLaunch';
@@ -30,7 +30,14 @@ interface ClanRow {
 
 export function RankingsPage() {
   const { t } = useLanguage();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const setSearchParams = (patch: Record<string,string>) => {
+    const next = new URLSearchParams(window.location.search);
+    Object.entries(patch).forEach(([key,value]) => next.set(key,value));
+    navigate({pathname: location.pathname, search: next.toString(), hash: location.hash}, {preventScrollReset:true});
+  };
   const activeTab = (searchParams.get('tab') as 'pvp' | 'pk' | 'clans') || 'pvp';
 
   const [search, setSearch] = useState('');
@@ -135,10 +142,10 @@ export function RankingsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
-          <Link to="/olympiad" className="btn-primary text-[15px] py-2.5 px-5">
+          <Link to="/#olympiad" className="btn-primary text-[15px] py-2.5 px-5">
             {t('อันดับโอลิมเพียด →', 'Olympiad Rankings →')}
           </Link>
-          <Link to="/olympiad?view=heroes" className="btn-surface text-[15px] py-2.5 px-5">
+          <Link to="/?view=heroes#olympiad" className="btn-surface text-[15px] py-2.5 px-5">
             {t('ทำเนียบฮีโร่ →', 'Olympiad Heroes →')}
           </Link>
         </div>

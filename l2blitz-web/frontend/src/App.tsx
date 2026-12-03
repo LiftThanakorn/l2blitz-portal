@@ -1,6 +1,6 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { LanguageProvider } from './context/LanguageContext';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ServerInfoPage } from './pages/ServerInfoPage';
@@ -12,44 +12,53 @@ import { EventsPage } from './pages/EventsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { TopUpPage } from './pages/TopUpPage';
 import { PUBLIC_TOPUP_ENABLED } from './publicLaunch';
-import { useLanguage } from './context/LanguageContext';
+import './fantasy.css';
 
 function TopUpPrelaunchNotice() {
   const { t } = useLanguage();
-  return (
-    <section className="editorial-frame py-20" role="status">
-      <h1 className="display-title">{t('ระบบเติมเงินยังไม่เปิดให้บริการ', 'Top-ups are not yet available')}</h1>
-      <p className="body-copy text-[#524E48] mt-6">
-        {t('L2Blitz กำลังเตรียมเปิดจริง ระบบเติมเงินสาธารณะยังปิดเพื่อความปลอดภัย โปรดติดตามประกาศอย่างเป็นทางการ', 'L2Blitz is preparing for its official launch. Public payments remain disabled for safety until formally announced.')}
-      </p>
-    </section>
-  );
+  return <div className="editorial-frame py-20" role="status">
+    <h2 className="section-heading">{t('ระบบเติมเงินยังไม่เปิดให้บริการ', 'Top-ups are not yet available')}</h2>
+    <p className="body-copy mt-6">{t('โปรดติดตามประกาศอย่างเป็นทางการ', 'Please follow official announcements.')}</p>
+  </div>;
+}
+
+function Portal() {
+  const { t } = useLanguage();
+  const sections = [
+    ['info', '01 / SERVER', ServerInfoPage],
+    ['farmzones', '02 / EXPLORE', FarmZonesPage],
+    ['raidboss', '03 / EPIC BOSSES', RaidBossPage],
+    ['events', '04 / BATTLE ARENA', EventsPage],
+    ['rankings', '05 / LEADERBOARDS', RankingsPage],
+    ['olympiad', '06 / OLYMPIAD', OlympiadPage],
+    ['downloads', '07 / PLAY NOW', DownloadsPage],
+  ] as const;
+  return <>
+    <div id="home"><HomePage /></div>
+    {sections.map(([id, number, Component]) => <section id={id} key={id} className="portal-section" aria-label={number}>
+      <div className="portal-section-marker"><span>{number}</span><i aria-hidden="true" /></div>
+      <Component />
+    </section>)}
+    {PUBLIC_TOPUP_ENABLED && <section id="topup" className="portal-section portal-payment" aria-label={t('เติมเงิน', 'Top up')}>
+      <div className="portal-section-marker"><span>08 / BLITZ COIN</span><i aria-hidden="true" /></div>
+      <TopUpPage />
+    </section>}
+  </>;
+}
+
+function LegacyRoute({ id }: { id: string }) {
+  const location = useLocation();
+  return <Navigate replace to={{pathname:'/', search:location.search, hash:'#'+id}} />;
 }
 
 export function AppRoutes() {
-  return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/info" element={<ServerInfoPage />} />
-        <Route path="/rankings" element={<RankingsPage />} />
-        <Route path="/olympiad" element={<OlympiadPage />} />
-        <Route path="/raidboss" element={<RaidBossPage />} />
-        <Route path="/farmzones" element={<FarmZonesPage />} />
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/downloads" element={<DownloadsPage />} />
-        <Route path="/topup" element={PUBLIC_TOPUP_ENABLED ? <TopUpPage /> : <TopUpPrelaunchNotice />} />
-      </Routes>
-    </Layout>
-  );
+  return <Layout><Routes>
+    <Route path="/" element={<Portal />} />
+    {['info','rankings','olympiad','raidboss','farmzones','events','downloads'].map(id => <Route key={id} path={'/'+id} element={<LegacyRoute id={id} />} />)}
+    <Route path="/topup" element={PUBLIC_TOPUP_ENABLED ? <LegacyRoute id="topup" /> : <TopUpPrelaunchNotice />} />
+  </Routes></Layout>;
 }
 
 export default function App() {
-  return (
-    <LanguageProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </LanguageProvider>
-  );
+  return <LanguageProvider><BrowserRouter><AppRoutes /></BrowserRouter></LanguageProvider>;
 }

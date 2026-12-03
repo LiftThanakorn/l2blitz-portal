@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { fetchApi, OLYMPIAD_CLASSES } from '../lib/api';
 import { PUBLIC_CHARACTER_DATA_ENABLED } from '../publicLaunch';
@@ -66,7 +66,14 @@ const RACE_SECTIONS = [
 
 export function OlympiadPage() {
   const { t } = useLanguage();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const setSearchParams = (patch: Record<string,string>) => {
+    const next = new URLSearchParams(window.location.search);
+    Object.entries(patch).forEach(([key,value]) => next.set(key,value));
+    navigate({pathname: location.pathname, search: next.toString(), hash: location.hash}, {preventScrollReset:true});
+  };
 
   const viewMode = searchParams.get('view') === 'heroes' ? 'heroes' : 'rankings';
   const [cycle, setCycle] = useState<'current' | 'previous'>('current');

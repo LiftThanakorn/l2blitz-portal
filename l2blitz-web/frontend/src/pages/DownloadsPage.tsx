@@ -284,7 +284,7 @@ export function DownloadsPage() {
             </div>
           </div>
           <div className="mt-9 pt-6 border-t border-[#E8E3DB]">
-            <Link to="/info" className="inline-flex items-center gap-2 text-[#C4531E] no-underline text-[14px] font-semibold hover:underline">
+            <Link to="/#info" className="inline-flex items-center gap-2 text-[#C4531E] no-underline text-[14px] font-semibold hover:underline">
               {t('ข้อมูลเซิร์ฟเวอร์', 'Server information')}<ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>

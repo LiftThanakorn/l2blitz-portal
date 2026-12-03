@@ -9,10 +9,10 @@ interface ServerStats { playersOnline: number | null; totalCharacters: number | 
 interface RatesData { rates: { key: string; value: string; verified: boolean }[] }
 
 const DESTINATIONS = [
-  { to: '/farmzones', th: 'พื้นที่ฟาร์ม', en: 'Farm Zones', descTh: 'FARMZONE 1 / FARMZONE 2 · Chimera', descEn: 'FARMZONE 1 / FARMZONE 2 · Chimera' },
-  { to: '/raidboss', th: 'Daily Epic Boss', en: 'Daily Epic Boss', descTh: 'Queen Ant · Baium · Zaken · 20:00', descEn: 'Queen Ant · Baium · Zaken · 20:00' },
-  { to: '/events', th: 'กิจกรรม PvP', en: 'PvP Events', descTh: 'TvT ทุก 2 ชั่วโมง · เริ่มได้ตั้งแต่ 2v2', descEn: 'TvT every two hours · from 2v2' },
-  { to: '/olympiad', th: 'แกรนด์โอลิมเพียด', en: 'Grand Olympiad', descTh: 'แข่งทุกสุดสัปดาห์ · อันดับ 1–3', descEn: 'Weekly competition · Top 3 by class' },
+  { to: '/#farmzones', th: 'พื้นที่ฟาร์ม', en: 'Farm Zones', descTh: 'FARMZONE 1 / FARMZONE 2 · Chimera', descEn: 'FARMZONE 1 / FARMZONE 2 · Chimera' },
+  { to: '/#raidboss', th: 'Daily Epic Boss', en: 'Daily Epic Boss', descTh: 'Queen Ant · Baium · Zaken · 20:00', descEn: 'Queen Ant · Baium · Zaken · 20:00' },
+  { to: '/#events', th: 'กิจกรรม PvP', en: 'PvP Events', descTh: 'TvT ทุก 2 ชั่วโมง · เริ่มได้ตั้งแต่ 2v2', descEn: 'TvT every two hours · from 2v2' },
+  { to: '/#olympiad', th: 'แกรนด์โอลิมเพียด', en: 'Grand Olympiad', descTh: 'แข่งทุกสุดสัปดาห์ · อันดับ 1–3', descEn: 'Weekly competition · Top 3 by class' },
 ];
 
 // The opening time is fixed to Thailand (UTC+7) for visitors in every time zone.
@@ -78,7 +78,7 @@ function LaunchCountdown() {
                     ? t('ถึงเวลาเปิดตามกำหนดแล้ว ตรวจสอบสถานะเซิร์ฟเวอร์ก่อนเข้าเล่น', 'Scheduled launch time reached. Please check the server status before playing.')
                     : t('ถึงกำหนดเปิดตามประกาศแล้ว โปรดรอทีมงานยืนยันเปิดเซิร์ฟเวอร์', 'Scheduled opening time reached. Please await official launch confirmation.')}
                 </p>
-                <Link to="/downloads" className="btn-primary mt-5">
+                <Link to="/#downloads" className="btn-primary mt-5">
                   {t('ดาวน์โหลดเพื่อเข้าเกม', 'Download to Play')}
                 </Link>
               </div>
@@ -141,26 +141,18 @@ export function HomePage() {
 
   return (
     <div className="pb-20">
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-2 px-2">
-        <div className="lg:col-span-5 surface-stone p-8 sm:p-12 flex flex-col justify-between min-h-[420px]">
-          <div>
-            <p className="small-note font-semibold text-[#E97540] mb-5">LINEAGE II · HIGH FIVE</p>
-            <h1 className="display-title text-[#1A1917]">L2BLITZ<br />PVP</h1>
-            <p className="lead-statement text-[#524E48] mt-6">
-              {t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม ต่อสู้ และชิงความเป็นหนึ่งใน High Five', 'High Five Instant PvP built around farming, combat and competition.')}
-            </p>
+      <section className="portal-hero">
+        <img src="/assets/images/hero-pvp.webp" width={1920} height={1080} fetchPriority="high" alt="" className="portal-hero-art" />
+        <div className="portal-hero-content">
+          <p className="hero-kicker">LINEAGE II · HIGH FIVE</p>
+          <h1 className="portal-hero-title">L2BLITZ<span>PVP</span></h1>
+          <p className="hero-copy">{t('เซิร์ฟเวอร์ Instant PvP สำหรับการฟาร์ม ต่อสู้ และชิงความเป็นหนึ่งใน High Five', 'High Five Instant PvP built around farming, combat and competition.')}</p>
+          <div className="portal-hero-buttons">
+            <Link to="/#downloads" className="btn-primary">{t('ดาวน์โหลด / ติดตั้ง', 'Download / Install')}</Link>
+            <Link to="/#info" className="btn-ink">{t('ข้อมูลเซิร์ฟเวอร์', 'Server Information')}</Link>
           </div>
-          <div className="pt-8">
-            <div className="flex flex-wrap gap-3">
-              <Link to="/info" className="btn-primary">{t('ข้อมูลเซิร์ฟเวอร์', 'Server Information')}</Link>
-              <Link to="/downloads" className="btn-ink">{t('ดาวน์โหลด / ติดตั้ง', 'Download / Install')}</Link>
-            </div>
-            <p className="small-note text-[#524E48] mt-5 mb-0">{t('สถานะเซิร์ฟเวอร์', 'Server status')}: <strong className="text-[#1A1917]">{statusLabel}</strong></p>
-          </div>
+          <p className="portal-status">{t('สถานะเซิร์ฟเวอร์', 'Server status')}: <strong>{statusLabel}</strong></p>
         </div>
-        <figure className="lg:col-span-7 m-0 min-h-[420px] overflow-hidden surface-ink">
-          <img src="/assets/images/hero-pvp.webp" width={1920} height={1080} fetchPriority="high" alt={t('ภาพประกอบสนามรบ L2Blitz', 'L2Blitz battle artwork')} className="w-full h-full object-cover block" />
-        </figure>
       </section>
 
       <LaunchCountdown />
@@ -215,7 +207,7 @@ export function HomePage() {
               <h2 className="section-heading text-[#F7F5F0]">{t('เริ่มต้นด้วย Starter Pack', 'Start with the Starter Pack')}</h2>
               <p className="lead-statement text-[#E8E3DB] mt-5">{t('เลือกอุปกรณ์ +6 และรับ 10 ล้าน Adena พร้อมยาฟื้นฟู จากนั้นเข้าสู่ FARMZONE ผ่าน Alt+B', 'Claim +6 starter equipment, 10M Adena and potions, then travel to a FARMZONE through Alt+B.')}</p>
             </div>
-            <Link to="/info" className="btn-primary self-start mt-8">{t('ดูรายละเอียด', 'View Details')}</Link>
+            <Link to="/#info" className="btn-primary self-start mt-8">{t('ดูรายละเอียด', 'View Details')}</Link>
           </div>
         </div>
       </section>
